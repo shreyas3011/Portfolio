@@ -1,0 +1,393 @@
+MASTER BUILD INSTRUCTIONS — PROFESSIONAL PERSONAL PORTFOLIO
+For use with Antigravity
+
+PROJECT PURPOSE
+Build a polished, professional personal portfolio website that presents me as an Artificial Intelligence and Data Science graduate. The website should help recruiters, hiring managers, and technical teams quickly understand my professional identity, skills, projects, internship experience, certifications, and contact details.
+
+This is a real website implementation task, not a design mockup. Build the working website, run it, test it, and fix issues.
+
+IMPORTANT WORKING RULE
+Before implementation, inspect the existing project folder and its framework. If a project already exists, preserve useful work and adapt it rather than replacing everything blindly. If no project exists, create a clean, maintainable project using the stack below.
+
+Do not invent personal details, achievements, employers, project results, certificates, links, or contact information. Use clearly labelled placeholders for information I have not supplied. I will provide my actual GitHub URL, LinkedIn URL, email address, mobile number, resume, project details, internship details, and certificates.
+
+============================================================
+1. DESIGN GOAL AND VISUAL DIRECTION
+============================================================
+
+Create a simple, beautiful, modern, professional portfolio. It should look intentionally designed and carefully implemented by a skilled human frontend developer—not like a generic AI-generated template.
+
+Visual direction:
+- Minimal, editorial, professional design.
+- Prefer a light/off-white background, charcoal text, and one restrained accent colour such as muted blue.
+- Use a consistent typography system, such as Geist or Inter.
+- Use deliberate spacing, alignment, and clear visual hierarchy.
+- Keep the layout readable, balanced, and easy to scan.
+- Use a small number of well-designed components consistently.
+- Make the content the focus.
+
+Avoid:
+- Excessive gradients, neon colours, glowing effects, and glassmorphism.
+- Generic AI-portfolio templates and overused design patterns.
+- Too many cards, pills, badges, icons, or decorative shapes.
+- Oversized headings, excessive empty space, and unnecessary visual clutter.
+- Fake terminal windows, fake statistics, fake testimonials, fake client logos, or invented achievements.
+- Excessive parallax, scroll-jacking, cursor effects, and distracting motion.
+- Animations that reduce readability or slow down the site.
+
+Make the site distinctive through typography, spacing, composition, and thoughtful details—not visual gimmicks.
+
+============================================================
+2. ANIMATION AND INTERACTION DIRECTION
+============================================================
+
+Use tasteful, subtle animations to make the site feel polished:
+- A short, restrained entrance animation for hero content.
+- Gentle fade/slide-in transitions as sections enter the viewport.
+- Small hover transitions on buttons, navigation links, and project cards.
+- Smooth scrolling between sections.
+- Subtle image transitions where useful.
+- A clean mobile navigation open/close transition.
+
+Animation rules:
+- Keep transitions short and natural.
+- Use motion consistently; do not animate every element.
+- Avoid bouncing, spinning, flashing, large movement, or continuous looping effects.
+- Respect the user's reduced-motion accessibility preference.
+- Ensure the website remains usable when animations are disabled.
+- Do not delay access to content or navigation for animation.
+
+============================================================
+3. TECHNOLOGY AND CODE QUALITY
+============================================================
+
+Preferred stack:
+- Next.js or React (choose the best fit for the existing project).
+- TypeScript where practical.
+- Tailwind CSS for styling.
+- Lucide icons only where an icon genuinely improves clarity.
+- Framer Motion only if needed for restrained animation.
+
+Implementation expectations:
+- Build reusable components.
+- Keep content/data separate from presentation wherever practical.
+- Use clean, readable, maintainable code.
+- Use semantic HTML and accessible controls.
+- Avoid unnecessary packages and dependencies.
+- Do not create a complicated backend unless genuinely needed.
+- Ensure the project can be run and built using documented commands.
+- Do not leave broken buttons, dead links, unfinished UI, or console errors.
+
+Suggested components:
+- Navbar
+- Hero
+- About
+- Skills
+- Projects
+- Experience
+- Certifications
+- Contact
+- Footer
+
+Use structured TypeScript objects or JSON for profile details, skills, projects, experience, certifications, and social/contact links. This should allow me to update content later without rewriting the UI.
+
+============================================================
+4. WEBSITE INFORMATION ARCHITECTURE
+============================================================
+
+Build the following sections in this exact order.
+
+A. NAVIGATION BAR
+Include:
+- My name or a simple text-based personal wordmark on the left.
+- Home
+- About
+- Skills
+- Projects
+- Experience
+- Certifications
+- Contact
+
+Requirements:
+- Sticky or intelligently fixed navigation.
+- Smooth scrolling to sections.
+- Clear active-section indication.
+- Responsive mobile menu.
+- Keyboard accessible.
+- Do not let navigation cover section headings when scrolling.
+
+B. HERO / HOME
+This is the first screen and must communicate my professional identity quickly.
+
+Content structure:
+Small introductory line: "HELLO, I'M"
+Main heading: [MY FULL NAME]
+Professional headline: "Artificial Intelligence & Data Science Graduate"
+Supporting description:
+"I am interested in building data-driven solutions, machine learning applications, and intelligent systems using modern AI technologies."
+
+Include:
+- Primary CTA: "View Projects" (scrolls to Projects).
+- Secondary CTA: "Download Resume" (links to the supplied resume file).
+- GitHub profile link.
+- LinkedIn profile link.
+- Email contact link.
+
+Keep a reserved, optional space for a real professional photograph. Do not generate or insert a fake portrait. If no photo is supplied, use a typography-led layout rather than an empty image box.
+
+C. ABOUT
+Create a concise professional introduction covering:
+- My education and academic background.
+- My interest in Data Science, Machine Learning, Deep Learning, NLP, and Generative AI.
+- The kinds of technical problems I am interested in solving.
+- My professional direction and the roles I am pursuing.
+
+Use only confirmed information. Do not write exaggerated claims or generic filler such as "passionate visionary" or "results-driven innovator." Keep the writing natural and credible.
+
+D. TECHNICAL SKILLS
+Organize skills into clear categories. Use this as an editable starting list:
+
+1. Programming: Python, SQL
+2. Data Analytics: Pandas, NumPy, Excel, Power BI
+3. Machine Learning: Scikit-learn, ML algorithms, model evaluation
+4. Deep Learning and NLP: Neural Networks, Deep Learning, NLP, Computer Vision
+5. Generative AI: LLMs, LangChain, LangGraph, RAG, AI Agents
+6. Databases and Cloud: MySQL, Snowflake, MongoDB, AWS
+7. Development Tools: Git, GitHub, Docker, VS Code
+
+Do not imply that every listed tool is an expert-level skill. Do not add skill percentage bars or unsupported proficiency scores. Make it easy for me to remove or add technologies later.
+
+E. PROJECTS
+For Phase 1, build the section layout and reusable project-card component. Use clearly labelled placeholder entries only where necessary. Do not invent project titles, descriptions, results, screenshots, repository URLs, or demo URLs.
+
+Each project entry must be capable of displaying:
+- Project title.
+- Category (for example, Data Analytics, Machine Learning, Generative AI, NLP).
+- Short, specific description.
+- Problem or objective.
+- My contribution.
+- Technology stack.
+- Project screenshot or thumbnail.
+- GitHub repository link.
+- Live demo link, if one exists.
+- Optional "View Details" link to a dedicated case-study page.
+
+The layout should support adding more projects without redesigning the section. Use a consistent card structure, but avoid making every card visually oversized or monotonous.
+
+F. EXPERIENCE
+Create a clean experience section, either a restrained vertical timeline or a clear chronological layout.
+
+Each entry should support:
+- Company name.
+- Role/title.
+- Internship or employment type.
+- Start and end dates.
+- Responsibilities.
+- Tools and technologies.
+- Specific contributions or outcomes, only when confirmed.
+
+I have internship experience, but do not invent company names, job titles, dates, or responsibilities. Use editable placeholders until I provide the details.
+
+G. CERTIFICATIONS
+Create a neat, consistent certification layout.
+
+Each certification should support:
+- Certificate title.
+- Issuing organization.
+- Completion date.
+- Relevant subject or skills.
+- Certificate image or thumbnail, if supplied.
+- Verification URL or "View Certificate" link.
+
+Do not create fake certificates, logos, dates, or verification links. Keep this section easy to update.
+
+H. CONTACT
+Create a simple, direct contact section with:
+- Email address.
+- Mobile number, if I choose to publish it.
+- LinkedIn.
+- GitHub.
+- Optional contact form.
+
+Use the actual contact details I provide. Do not expose placeholders as if they were real details. If a contact form is implemented, either make it genuinely functional using a suitable configured service or omit it. Do not create a form that appears to send messages but does nothing.
+
+I. FOOTER
+Include:
+- My name.
+- A short professional tagline.
+- Quick navigation links.
+- GitHub and LinkedIn links.
+- Copyright year generated dynamically.
+
+Keep the footer minimal.
+
+============================================================
+5. PERSONAL DETAILS AND ASSETS I WILL PROVIDE
+============================================================
+
+Create one central configuration/data file for these values. Do not scatter personal details across multiple components.
+
+Use these placeholders until I provide the real values:
+
+FULL_NAME = [I WILL PROVIDE]
+PROFESSIONAL_TITLE = Artificial Intelligence & Data Science Graduate
+EMAIL = [I WILL PROVIDE]
+MOBILE_NUMBER = [I WILL PROVIDE]
+GITHUB_URL = [I WILL PROVIDE]
+LINKEDIN_URL = [I WILL PROVIDE]
+RESUME_FILE = [I WILL PROVIDE THE PDF]
+PROFILE_PHOTO = [OPTIONAL — I WILL PROVIDE]
+LOCATION = [OPTIONAL — I WILL PROVIDE]
+
+When I provide the resume:
+- Add a clear "Download Resume" button in the hero section.
+- Make the PDF downloadable or open it in a new tab.
+- Use a sensible, professional filename.
+- Do not rewrite or alter resume claims without asking me.
+- Do not expose private information beyond what I have explicitly chosen to publish.
+
+For email, use a mailto link. For mobile, use a tel link. For GitHub and LinkedIn, use the supplied URLs and open external links safely in a new tab.
+
+============================================================
+6. RESPONSIVE DESIGN AND ACCESSIBILITY
+============================================================
+
+The site must work properly on:
+- Large desktop screens.
+- Standard laptops.
+- Tablets.
+- Mobile phones.
+
+Check:
+- No horizontal overflow.
+- Text remains readable at all widths.
+- Mobile navigation works.
+- Buttons and links have usable touch targets.
+- Images scale correctly.
+- Project cards reflow cleanly.
+- Spacing remains consistent.
+- Colour contrast is sufficient.
+- Keyboard focus is visible.
+- Images have meaningful alt text.
+- Headings follow a logical hierarchy.
+- Reduced-motion preferences are respected.
+
+============================================================
+7. PERFORMANCE, SEO, AND RELIABILITY
+============================================================
+
+Implement:
+- Appropriate page title and meta description.
+- Open Graph metadata where appropriate.
+- Favicon placeholder or a simple text-based mark.
+- Optimized images and sensible image dimensions.
+- Semantic landmarks.
+- Fast initial page load.
+- No unnecessary animation or large assets.
+- No broken internal or external links.
+
+Do not add fake SEO claims, fake ratings, or structured data containing unverified information.
+
+============================================================
+8. PHASED DEVELOPMENT PLAN
+============================================================
+
+This portfolio will be developed in stages. Do not skip ahead or fabricate missing content.
+
+PHASE 1 — FOUNDATION AND STRUCTURE (DO THIS NOW)
+1. Inspect the project folder and existing code.
+2. Set up or adapt the project using the selected stack.
+3. Establish the design system: colours, typography, spacing, buttons, and responsive breakpoints.
+4. Build the navigation and all nine website sections.
+5. Add the subtle animations described above.
+6. Create reusable components and central editable data/configuration.
+7. Use clearly labelled placeholders for missing personal information.
+8. Make the resume button ready to point to the supplied PDF.
+9. Test the website on desktop and mobile.
+10. Run the project and fix all errors.
+
+Do not spend time writing detailed project case studies in Phase 1. Do not invent content to make the page look full.
+
+PHASE 2 — REAL PERSONAL CONTENT (AFTER I PROVIDE MATERIALS)
+I will provide:
+- My GitHub profile URL.
+- My LinkedIn profile URL.
+- My email address.
+- My mobile number.
+- My resume PDF.
+- Internship details.
+- Certification details.
+- Project repositories and descriptions.
+
+Then update the central data/configuration and populate the website with verified information. Ask me if a detail is missing or unclear. Do not guess.
+
+PHASE 3 — PROJECT SHOWCASE
+After I provide project information, create high-quality project case studies. For each project, explain:
+- Problem statement.
+- Objective.
+- Dataset or input sources, where relevant.
+- Workflow and architecture.
+- Data processing or model approach.
+- Tools and technologies, and why they were used.
+- My specific contribution.
+- Evaluation or results, only if supported by evidence.
+- Screenshots, architecture diagrams, and demo links.
+- GitHub repository.
+
+Make project pages technically informative but easy for recruiters to scan.
+
+PHASE 4 — FINAL POLISH AND DEPLOYMENT
+- Review the full site for design consistency.
+- Check all content and links.
+- Test accessibility and responsiveness.
+- Check performance and loading.
+- Add final SEO metadata.
+- Prepare for deployment (for example, Vercel).
+- Provide clear deployment instructions and required environment variables, if any.
+
+============================================================
+9. ACCEPTANCE CHECKLIST — DO NOT FINISH UNTIL THESE PASS
+============================================================
+
+[ ] All nine sections are present and in the correct order.
+[ ] Navigation links scroll to the correct sections.
+[ ] Mobile navigation opens, closes, and works.
+[ ] Hero CTAs work or are clearly marked as awaiting supplied assets.
+[ ] GitHub, LinkedIn, email, and mobile links use the central configuration.
+[ ] Resume download works once the real PDF is supplied.
+[ ] Skills are grouped and editable.
+[ ] Project cards are reusable and use placeholders, not invented claims.
+[ ] Experience and certification sections use placeholders, not fabricated details.
+[ ] Animations are subtle and respect reduced-motion settings.
+[ ] Layout works on desktop, tablet, and mobile.
+[ ] No horizontal overflow.
+[ ] No broken links or non-functional buttons.
+[ ] No console errors or build errors.
+[ ] Code is modular and maintainable.
+[ ] README includes setup and run instructions.
+
+============================================================
+10. FINAL INSTRUCTION TO ANTIGRAVITY
+============================================================
+
+Build a professional portfolio that is clear, simple, beautiful, credible, and easy to navigate.
+
+Priority order:
+1. Usability and clarity.
+2. Professional visual design.
+3. Strong content hierarchy.
+4. Responsive behaviour.
+5. Subtle, purposeful animation.
+6. Maintainable code.
+7. Performance and accessibility.
+
+Do not interpret "modern" as "visually flashy." Do not interpret "animated" as "animate everything." Do not interpret "professional" as adding fake metrics or generic marketing language.
+
+First complete PHASE 1 only. When it is complete, show me:
+- The sections and components created.
+- The project folder/file structure.
+- How to run the website.
+- Which placeholders need my actual information.
+- Any issues or decisions that need my approval.
+
+Wait for my real details and approval before proceeding to Phase 2.

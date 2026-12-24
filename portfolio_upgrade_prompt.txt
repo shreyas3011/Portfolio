@@ -1,0 +1,232 @@
+=====================================================================
+PORTFOLIO UPGRADE PROMPT  -  Shreyas Mahangade
+(Paste everything below into Claude Code / Cursor / Copilot / any AI
+coding tool, with your portfolio project folder open)
+=====================================================================
+
+ROLE
+You are a senior front-end engineer and UI/UX designer. You are
+upgrading my existing personal portfolio website (currently running
+at http://localhost:3000) into a modern, fast, dynamic, memorable
+portfolio that gets a fresher Data Analyst hired.
+
+STEP 0 - INSPECT FIRST (do not skip)
+Before changing anything:
+1. Read the project folder. Tell me the framework, version, styling
+   method (Tailwind / CSS modules / plain CSS), and how pages/routes
+   are organised.
+2. Tell me in 5-8 bullets what is causing the slowness (see PROBLEM 2).
+3. Show me a short plan, then start building. Keep my existing
+   content unless told to change it. Work in small steps and make
+   sure `npm run build` passes after each major step.
+
+ABOUT ME (use this for all copy)
+- Name: Shreyas Mahangade (Shrey)
+- Fresher Data Analyst | B.E. Artificial Intelligence & Data Science,
+  SPPU Pune, 2022-2026, CGPA 8.23
+- Target roles: Data Analyst, Business Analyst, SQL Developer,
+  Business Intelligence (fresher / 0-1 yr / internships)
+- Stack: SQL, Python (Pandas, NumPy, Matplotlib, SciPy), Power BI,
+  DAX, Power Query, Excel, Tableau, Looker Studio, statistics, EDA,
+  KPI analysis, ETL, A/B testing, ML basics
+- Internships: EcocomityChain AI (Jan-Mar 2026), Design Techno
+  Services (Feb-Jul 2025), NeuAI Labs (Dec 2024-Feb 2025)
+- Contact/links: keep the existing ones from the current site.
+
+---------------------------------------------------------------------
+PROBLEM 1 - DESIGN IS CHEAP AND BORING
+---------------------------------------------------------------------
+Redesign the whole site. Requirements:
+
+LOOK & FEEL
+- Modern "data / analytics" aesthetic. Dark theme by default WITH a
+  light/dark toggle (remember choice).
+- A strong accent colour (e.g. electric blue / teal / violet gradient),
+  glassmorphism cards, subtle gradients, good typography
+  (e.g. Inter + a display font like Space Grotesk or Sora).
+- Fully responsive (mobile first), accessible (contrast, keyboard
+  navigation, alt text).
+
+HERO SECTION (home page)
+- Animated headline with typing / rotating roles:
+  "Data Analyst" -> "Power BI Developer" -> "SQL Storyteller" ->
+  "Insight Builder".
+- Animated animated background (subtle particles, gradient mesh, or
+  moving grid) - must stay lightweight.
+- Animated number counters: projects built, internships, SQL queries
+  written, dashboards built, CGPA.
+- Clear call-to-action buttons: "View Projects", "Download Resume",
+  "Hire Me / Contact".
+- A short "Open to work" availability badge (green pulsing dot).
+
+DYNAMIC / INTERACTIVE FEATURES
+- Smooth scroll-reveal animations (Framer Motion or similar).
+- Smooth page transitions between sections.
+- Custom cursor glow or hover effects on cards (keep subtle).
+- Skills shown as animated progress / tag clouds grouped by category,
+  or an interactive radar chart. Hover shows what I built with it.
+- Experience as an animated vertical timeline.
+- Sticky navbar with active-section highlight and scroll-progress bar.
+- Command palette (Ctrl+K) to jump to any section/project. (nice to have)
+- "Back to top" button, loading skeletons, 404 page.
+
+---------------------------------------------------------------------
+PROBLEM 2 - SITE IS SLOW WHEN CLICKING BETWEEN PAGES
+---------------------------------------------------------------------
+Diagnose and fix. Check and apply the following:
+1. If it is Next.js: slowness on localhost is often because it runs
+   in dev mode (`npm run dev`), which compiles each page on first
+   click. Test with a production build: `npm run build && npm start`
+   and tell me the difference.
+2. Use <Link> (client-side navigation) everywhere, not <a href>.
+   Add prefetching.
+3. Convert pages to static generation (SSG) wherever possible; move
+   project/experience data into local JSON/TS files, not runtime
+   fetches.
+4. Optimise images: use next/image (or equivalent), WebP/AVIF, correct
+   sizes, lazy loading.
+5. Lazy-load heavy components (charts, 3D, animations) with dynamic
+   imports.
+6. Remove unused dependencies, large fonts, and blocking scripts.
+   Use next/font or font-display: swap.
+7. Consider making it a smooth SINGLE-PAGE layout (sections with
+   anchor scrolling) PLUS separate detail pages for each project.
+8. Run Lighthouse and aim for 90+ in Performance, Accessibility,
+   SEO and Best Practices. Show me before/after scores.
+
+---------------------------------------------------------------------
+PROBLEM 3 - RESUME PAGE DOES NOT SHOW MY ORIGINAL RESUME
+---------------------------------------------------------------------
+Right now the Resume page shows an HTML-rebuilt version, not my real
+resume. Fix it:
+1. I will place my original resume at: /public/resume/Shreyas_Mahangade_Resume.pdf
+   (create this folder and tell me exactly where to drop the file).
+2. The Resume page must embed and show THAT PDF (inline PDF viewer
+   with a fallback "Open in new tab" link on mobile).
+3. "Download Resume" buttons (hero, navbar, resume page, footer) must
+   all download that same PDF, with a clean file name.
+4. Remove the separate HTML-rebuilt resume content and the duplicate
+   "Download Resume" / "View Resume" / "Print / Save as PDF" buttons
+   so there is one clear download button and one view button.
+5. Make it easy to replace: when I overwrite the PDF later, the site
+   updates with no code change.
+
+---------------------------------------------------------------------
+PROBLEM 4 - I WANT TO ADD MANY MORE PROJECTS EASILY
+---------------------------------------------------------------------
+Rebuild the Projects section so adding a project = adding one data
+entry (or one Markdown/MDX file), no code changes.
+
+DATA STRUCTURE (example)
+{
+  slug, title, category (Data Analytics / BI / SQL / Python / ML /
+  MLOps / Excel), tags[], shortDescription, problem, approach,
+  toolsUsed[], keyInsights[], businessImpact, metrics[] (e.g. "0.63
+  correlation"), coverImage, screenshots[], githubUrl, liveUrl,
+  dashboardEmbedUrl, datasetSource, date, featured (true/false)
+}
+
+PROJECTS PAGE
+- Grid of attractive cards with cover image, tags, hover animation.
+- Filter buttons by category/tool (All, Power BI, SQL, Python, Excel,
+  ML) with animated transitions, plus a search box.
+- "Featured projects" strip on the home page.
+- Each project gets its own CASE-STUDY page with: problem ->
+  data -> process -> insights -> recommendations -> impact,
+  screenshot gallery (lightbox), GitHub link, and embedded Power BI /
+  Tableau / Looker Studio dashboard when I provide a public link.
+- "Next / Previous project" navigation at the bottom.
+
+START WITH MY 2 EXISTING PROJECTS
+1. Banking Client Segmentation & Risk Analytics Dashboard
+   (Python, Pandas, SQL, Power BI, DAX, Jupyter; 8 SQL domains with
+   window functions/CTEs; 40+ engineered features; 13 DAX measures;
+   star schema; 0.63 correlation between risk rating and income;
+   recommendations on cross-sell and loyalty tiers)
+2. Config-Driven Predictive Diagnostics Pipeline for APS Sensors
+   (XGBoost, cost-sensitive learning, imbalance handling, Docker,
+   AWS CI/CD)
+
+THEN CREATE PLACEHOLDER ENTRIES (clearly marked "TODO: replace with
+my real details") for these ideas, so I can fill them in as I build
+them. Order them by importance for Data Analyst jobs:
+  a. Sales / Superstore Performance Dashboard (Power BI or Tableau)
+  b. E-commerce or Retail SQL Analysis (advanced SQL case study)
+  c. Customer Churn Analysis (Python EDA + dashboard)
+  d. HR Attrition Analytics Dashboard
+  e. Vendor / Supply-chain Performance Analytics
+  f. Zomato / Swiggy-style Food Delivery EDA
+  g. Excel Dashboard with Pivot Tables and slicers
+  h. A/B Testing analysis project (statistics)
+  i. Flood & landslide prediction capstone (my final-year project)
+  j. Web scraping + automated report (Python)
+Include a short "Projects in progress" badge style for unfinished ones.
+
+---------------------------------------------------------------------
+PROBLEM 5 - CONTENT IMPROVEMENTS
+---------------------------------------------------------------------
+- Rewrite the headline/tagline to sell me as a DATA ANALYST first
+  (currently it says "Artificial Intelligence & Data Science
+  Graduate", which is weak). Example direction:
+  "Data Analyst | SQL - Power BI - Python | I turn messy data into
+  decisions".
+- Keep About section short, punchy, impact-focused, with a photo
+  placeholder (I will add my photo at /public/images/profile.jpg).
+- Show experience bullets with numbers/impact where available.
+- Add a "What I can do for you" section (dashboards, SQL reporting,
+  data cleaning, EDA, KPI tracking).
+- Add a Testimonials / Recommendations section (placeholder, optional).
+- Add an optional Blog / "Insights" section for short data write-ups.
+
+---------------------------------------------------------------------
+PROBLEM 6 - CONTACT, SEO AND TRUST
+---------------------------------------------------------------------
+- Working contact form (use Formspree / EmailJS / Web3Forms, free
+  tier) with validation and success message. Keep email, LinkedIn,
+  GitHub as buttons.
+- Privacy: do NOT print my phone number in plain text on the public
+  page (spam risk). Show it only behind a "Reveal" button or leave
+  email/LinkedIn only.
+- SEO: page titles, meta descriptions, Open Graph image (for nice
+  LinkedIn link preview), favicon, sitemap.xml, robots.txt,
+  structured data (Person schema).
+- Add privacy-friendly analytics (Vercel Analytics or Plausible) so
+  I can see recruiter visits.
+- Footer: clean, minimal, with GitHub / LinkedIn / email icons.
+
+---------------------------------------------------------------------
+EXTRA SUGGESTIONS (implement if time allows)
+---------------------------------------------------------------------
+- A "Dashboard Gallery" page: big screenshots or live embeds of my
+  Power BI / Tableau dashboards - recruiters love visuals.
+- GitHub activity section (pinned repos pulled from GitHub API,
+  cached).
+- "Skills I'm learning" badge row (shows growth mindset).
+- Downloadable one-page "Project Case Study" PDFs.
+- Easter egg: small interactive mini-chart on hero that reacts to
+  mouse movement (Recharts / Chart.js) to show data skills.
+- Deploy free on Vercel or Netlify with a custom domain
+  (e.g. shreyasmahangade.dev) and tell me exact deploy steps.
+
+---------------------------------------------------------------------
+RULES FOR YOU (THE AI)
+---------------------------------------------------------------------
+1. Inspect first, then plan, then build in small steps.
+2. Do not delete my existing content without telling me.
+3. Do not invent fake numbers, fake companies or fake projects.
+   Anything unknown must be a clearly marked placeholder.
+4. Keep the code clean, commented, and easy for a beginner to edit.
+   Put all editable content (projects, skills, experience) in ONE
+   clear folder, e.g. /data, and explain how to edit it.
+5. After finishing, give me:
+   a) a list of every file you changed/added,
+   b) steps to run it locally,
+   c) steps to add a new project in under 2 minutes,
+   d) steps to replace the resume PDF and profile photo,
+   e) steps to deploy it for free,
+   f) Lighthouse before/after scores.
+6. If something needs a decision from me (colours, photo, links),
+   ask me ONE short question at a time instead of guessing.
+
+START NOW with STEP 0.
+=====================================================================
