@@ -50,7 +50,7 @@ Personal portfolio website for **Shreyas Mahangade** (Artificial Intelligence & 
    ```bash
    npm run dev
    ```
-   Open https://shreyasmahangade.vercel.app/ in your browser.
+   Open https:localhost3030 in your browser.
 
 3. Build for production:
    ```bash
@@ -69,4 +69,4 @@ To use your original exported PDF file for the **Download Resume** button, repla
 
 ## Deployment
 
-This project is ready for deployment on [Vercel](https://vercel.com) with zero required environment variables.
+This project is Deployed on this link https://shreyasmahangade.vercel.app/
