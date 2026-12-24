@@ -50,7 +50,7 @@ Personal portfolio website for **Shreyas Mahangade** (Artificial Intelligence & 
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+   Open https://shreyasmahangade.vercel.app/ in your browser.
 
 3. Build for production:
    ```bash
