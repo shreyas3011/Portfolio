@@ -10,6 +10,10 @@
     --ink-secondary: 71 85 105;
     --ink-muted: 100 116 139;
     --rule: 226 232 240;
+    --accent: 30 78 121;
+    --accent-hover: 22 59 92;
+    --accent-soft: 239 244 248;
+    --accent-border: 212 225 236;
   }
 
   .dark {
@@ -19,14 +23,18 @@
     --ink-secondary: 203 213 225;
     --ink-muted: 148 163 184;
     --rule: 51 65 85;
+    --accent: 125 211 252;
+    --accent-hover: 56 189 248;
+    --accent-soft: 30 41 59;
+    --accent-border: 51 65 85;
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f9f9f8;
-    color: #18181b;
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -40,7 +48,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1e4e79;
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
     border-radius: 3px;
   }
@@ -65,36 +73,6 @@
   body {
     background: #ffffff !important;
     color: #111827 !important;
-  }
-
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, rgb(59 130 246 / 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(59 130 246 / 0.055) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: linear-gradient(to bottom, black 82%, transparent);
-  }
-
-  .hero-glow {
-    position: absolute;
-    top: -12rem;
-    right: -10rem;
-    width: 34rem;
-    height: 34rem;
-    border-radius: 9999px;
-    background: radial-gradient(circle, rgb(34 211 238 / 0.16), rgb(99 102 241 / 0.07) 42%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .glass-card {
-    border: 1px solid rgb(var(--rule) / 0.8);
-    background: linear-gradient(145deg, rgb(var(--surface) / 0.82), rgb(var(--surface) / 0.48));
-    box-shadow: 0 20px 60px rgb(15 23 42 / 0.10);
-    backdrop-filter: blur(16px);
-  }
-
-  .dark .glass-card {
-    box-shadow: 0 20px 60px rgb(0 0 0 / 0.28);
   }
 
   .no-print {

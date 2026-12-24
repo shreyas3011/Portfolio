@@ -1,38 +1,40 @@
 # Shreyas Mahangade — Personal Portfolio
 
-Personal portfolio website for **Shreyas Mahangade** (Artificial Intelligence & Data Science Graduate), built with Next.js 14 (App Router), TypeScript, Tailwind CSS, Lucide Icons, and Framer Motion.
+Personal portfolio website for **Shreyas Mahangade** (Artificial Intelligence & Data Science Graduate), built with Next.js 14 (App Router), TypeScript, Tailwind CSS, and Lucide Icons.
 
 ## Features
 
-- **Editorial, Content-First Design**: Off-white paper palette (`#F9F9F8`), charcoal ink (`#18181B`), and restrained slate-blue accent (`#1E4E79`).
+- **Dark-First Design**: Dark theme is enabled by default, with a theme toggle for visitors who prefer light mode.
 - **Centralized Content Config**: All personal details, education, skills, projects, internships, and certifications live in `src/data/portfolio.ts`.
-- **Resume Integration**: Includes both a downloadable PDF (`public/Shreyas_Mahangade_Resume.pdf`) and a printable web resume view at `/resume`.
+- **Resume Preview**: View the resume in full screen from the homepage and download it from the preview.
 - **Project Case Studies**: Dedicated project breakdown pages at `/projects/[slug]`.
-- **Accessibility & Motion**: Keyboard navigation, skip-to-content link, active-section indicator, and `prefers-reduced-motion` support.
+- **Education Page**: Academic background is available at `/education`.
+- **Project Sections**: Add a `track` value of `Data Analytics` or `AI/ML` in `src/data/portfolio.ts` to choose where a project appears.
+- **Navigation**: Page links are prefetched, with a keyboard-accessible command palette.
 
 ## Project Structure
 
 ```text
 ├── public/
-│   └── Shreyas_Mahangade_Resume.pdf
+│   └── resume/
+│       └── shreyas_resume.pdf
 ├── src/
 │   ├── app/
+│   │   ├── about/page.tsx
+│   │   ├── certifications/page.tsx
+│   │   ├── education/page.tsx
+│   │   ├── experience/page.tsx
 │   │   ├── globals.css
-│   │   ├── icon.svg
 │   │   ├── layout.tsx
 │   │   ├── page.tsx
-│   │   ├── projects/[slug]/page.tsx
-│   │   └── resume/page.tsx
+│   │   ├── projects/
+│   │   └── skills/page.tsx
 │   ├── components/
 │   │   ├── About.tsx
 │   │   ├── Certifications.tsx
-│   │   ├── Contact.tsx
 │   │   ├── Experience.tsx
-│   │   ├── Footer.tsx
 │   │   ├── Hero.tsx
-│   │   ├── MotionSection.tsx
 │   │   ├── Navbar.tsx
-│   │   ├── PrintResumeButton.tsx
 │   │   ├── ProjectCard.tsx
 │   │   └── Projects.tsx
 │   └── data/
@@ -65,7 +67,7 @@ Edit `src/data/portfolio.ts` to update:
 - Certification verification links (`credentialUrl`)
 - Skills, internships, or contact details
 
-To use your original exported PDF file for the **Download Resume** button, replace `public/Shreyas_Mahangade_Resume.pdf` with your file keeping the same filename.
+To update the resume preview and download, replace `public/resume/shreyas_resume.pdf` with the new PDF.
 
 ## Deployment
 

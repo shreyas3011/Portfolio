@@ -3,7 +3,7 @@ import { Projects } from "@/components/Projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Selected data analytics, business intelligence, and machine learning projects.",
+  description: "Projects in data analytics and AI/ML.",
 };
 
 export default function ProjectsPage() {

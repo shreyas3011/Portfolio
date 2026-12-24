@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Command, Menu, Search, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
@@ -13,8 +12,6 @@ export function Navbar() {
   const activeId =
     portfolioData.navigation.find((item) => item.href === pathname)?.id ?? "";
   const [mobileOpen, setMobileOpen] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -29,18 +26,8 @@ export function Navbar() {
         setPaletteOpen(false);
       }
     };
-    const handleScroll = () => {
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(height > 0 ? (window.scrollY / height) * 100 : 0);
-    };
-
     window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const handleNavClick = () => {
@@ -49,17 +36,13 @@ export function Navbar() {
 
   return (
     <header className="no-print sticky top-0 z-50 border-b border-rule/80 bg-paper/85 backdrop-blur-xl">
-      <div
-        className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-accent via-cyan-500 to-violet-500"
-        style={{ width: `${scrollProgress}%` }}
-        aria-hidden="true"
-      />
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8"
       >
         <Link
           href="/"
+          prefetch
           className="text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
           onClick={handleNavClick}
         >
@@ -74,6 +57,7 @@ export function Navbar() {
               <li key={item.id}>
                 <Link
                   href={item.href}
+                  prefetch
                   onClick={handleNavClick}
                   className={`relative py-1 text-sm transition-colors ${
                     isActive
@@ -121,16 +105,11 @@ export function Navbar() {
       </nav>
 
       {/* Mobile navigation panel */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute inset-x-0 top-full border-b border-rule bg-surface shadow-sm lg:hidden"
-          >
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="absolute inset-x-0 top-full border-b border-rule bg-surface shadow-sm lg:hidden"
+        >
             <ul className="mx-auto flex max-w-5xl flex-col px-6 py-3 sm:px-8">
               {portfolioData.navigation.map((item) => {
                 const isActive = activeId === item.id;
@@ -138,6 +117,7 @@ export function Navbar() {
                   <li key={item.id}>
                     <Link
                       href={item.href}
+                      prefetch
                       onClick={handleNavClick}
                       className={`block rounded-md px-3 py-2.5 text-sm transition-colors ${
                         isActive
@@ -151,25 +131,17 @@ export function Navbar() {
                 );
               })}
             </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
 
-      <AnimatePresence>
-        {paletteOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-950/55 px-4 pt-24 backdrop-blur-sm"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setPaletteOpen(false);
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+      {paletteOpen && (
+        <div
+          className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-950/55 px-4 pt-24 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setPaletteOpen(false);
+          }}
+        >
+            <div
               className="w-full max-w-lg rounded-2xl border border-rule bg-surface p-3 shadow-2xl"
               role="dialog"
               aria-modal="true"
@@ -188,12 +160,13 @@ export function Navbar() {
               </div>
               <div className="mt-2 max-h-72 overflow-y-auto">
                 {[...portfolioData.navigation.map((item) => ({ label: item.label, href: item.href, section: true })),
-                  ...portfolioData.projects.map((project) => ({ label: project.title, href: `/projects/${project.slug}`, section: false }))]
+                  ...portfolioData.projects.filter((project) => !project.placeholder).map((project) => ({ label: project.title, href: `/projects/${project.slug}`, section: false }))]
                   .filter((item) => item.label.toLowerCase().includes(query.toLowerCase()))
                   .map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch
                       onClick={() => setPaletteOpen(false)}
                       className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-ink-secondary hover:bg-accent-soft hover:text-accent"
                     >
@@ -202,10 +175,9 @@ export function Navbar() {
                     </Link>
                   ))}
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+        </div>
+      )}
     </header>
   );
 }

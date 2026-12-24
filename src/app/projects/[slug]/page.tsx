@@ -9,13 +9,15 @@ interface ProjectPageProps {
 }
 
 export function generateStaticParams() {
-  return portfolioData.projects.map((project) => ({
+  return portfolioData.projects.filter((project) => !project.placeholder).map((project) => ({
     slug: project.slug,
   }));
 }
 
 export function generateMetadata({ params }: ProjectPageProps): Metadata {
-  const project = portfolioData.projects.find((p) => p.slug === params.slug);
+  const project = portfolioData.projects.find(
+    (p) => p.slug === params.slug && !p.placeholder,
+  );
   if (!project) {
     return { title: "Project Not Found" };
   }
@@ -26,7 +28,9 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
 }
 
 export default function ProjectDetailPage({ params }: ProjectPageProps) {
-  const project = portfolioData.projects.find((p) => p.slug === params.slug);
+  const project = portfolioData.projects.find(
+    (p) => p.slug === params.slug && !p.placeholder,
+  );
 
   if (!project) {
     notFound();
@@ -72,11 +76,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
               <Github className="h-4 w-4" aria-hidden="true" />
               <span>View Repository</span>
             </a>
-          ) : (
-            <span className="rounded border border-rule bg-surface px-3 py-1.5 font-mono text-xs text-ink-muted">
-              GitHub repository URL pending
-            </span>
-          )}
+          ) : null}
 
           {project.demoUrl && (
             <a

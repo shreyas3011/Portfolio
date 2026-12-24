@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${item.href}`,
     lastModified: new Date(),
   }));
-  const projectRoutes = portfolioData.projects.map((project) => ({
+  const projectRoutes = portfolioData.projects.filter((project) => !project.placeholder).map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: new Date(),
   }));

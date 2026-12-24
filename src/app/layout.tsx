@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { portfolioData } from "@/data/portfolio";
 
 const inter = Inter({
@@ -45,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" className={`dark ${inter.variable} ${ibmPlexMono.variable}`}>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased selection:bg-accent-soft selection:text-accent">
         <script
           type="application/ld+json"
@@ -75,7 +74,6 @@ export default function RootLayout({
         </a>
         <Navbar />
         <main id="main-content">{children}</main>
-        <Footer />
       </body>
     </html>
   );

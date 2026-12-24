@@ -19,6 +19,7 @@ export interface SkillCategory {
 export interface ProjectItem {
   slug: string;
   title: string;
+  track: "Data Analytics" | "AI/ML";
   category: string;
   tags?: string[];
   shortDescription: string;
@@ -104,8 +105,8 @@ export const portfolioData: PortfolioConfig = {
     mobileDisplay: "+91-9322651611",
     githubUrl: "https://github.com/shreyas3011",
     linkedinUrl: "https://www.linkedin.com/in/shreyas3011/",
-    resumeFile: "/resume/Shreyas_Mahangade_Resume.pdf",
-    resumeDownloadName: "Shreyas_Mahangade_Resume.pdf",
+    resumeFile: "/resume/shreyas_resume.pdf",
+    resumeDownloadName: "shreyas_resume.pdf",
     // Optional: add a path like "/images/profile.jpg" inside public/ when ready
     profilePhoto: undefined,
     footerTagline:
@@ -120,8 +121,7 @@ export const portfolioData: PortfolioConfig = {
     { label: "Projects", href: "/projects", id: "projects" },
     { label: "Experience", href: "/experience", id: "experience" },
     { label: "Certifications", href: "/certifications", id: "certifications" },
-    { label: "Contact", href: "/contact", id: "contact" },
-    { label: "Resume", href: "/resume", id: "resume" },
+    { label: "Education", href: "/education", id: "education" },
   ],
 
   about: {
@@ -222,6 +222,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "banking-client-segmentation-risk-analytics",
       title: "Banking Client Segmentation & Risk Analytics Dashboard",
+      track: "Data Analytics",
       category: "Data Analytics & BI",
       tags: ["Power BI", "SQL", "Python"],
       metrics: ["0.63 risk-income correlation", "40+ engineered features", "13 DAX measures"],
@@ -250,6 +251,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "aps-sensors-predictive-diagnostics",
       title: "Config-Driven Predictive Diagnostics Pipeline for APS Sensors",
+      track: "AI/ML",
       category: "Machine Learning & MLOps",
       tags: ["Python", "ML", "Docker", "AWS"],
       metrics: ["99.6% accuracy"],
@@ -285,6 +287,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "sales-superstore-performance-dashboard",
       title: "Sales & Superstore Performance Dashboard",
+      track: "Data Analytics",
       category: "BI",
       tags: ["Power BI", "Excel"],
       shortDescription: "TODO: replace with my real details.",
@@ -298,6 +301,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "ecommerce-retail-sql-analysis",
       title: "E-commerce / Retail SQL Analysis",
+      track: "Data Analytics",
       category: "SQL",
       tags: ["SQL", "Advanced SQL"],
       shortDescription: "TODO: replace with my real details.",
@@ -311,6 +315,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "customer-churn-analysis",
       title: "Customer Churn Analysis",
+      track: "Data Analytics",
       category: "Python",
       tags: ["Python", "EDA", "Dashboard"],
       shortDescription: "TODO: replace with my real details.",
@@ -324,6 +329,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "hr-attrition-analytics-dashboard",
       title: "HR Attrition Analytics Dashboard",
+      track: "Data Analytics",
       category: "BI",
       tags: ["Power BI", "HR Analytics"],
       shortDescription: "TODO: replace with my real details.",
@@ -337,6 +343,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "vendor-supply-chain-performance",
       title: "Vendor / Supply-chain Performance Analytics",
+      track: "Data Analytics",
       category: "Data Analytics",
       tags: ["SQL", "Power BI"],
       shortDescription: "TODO: replace with my real details.",
@@ -350,6 +357,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "food-delivery-eda",
       title: "Zomato / Swiggy-style Food Delivery EDA",
+      track: "Data Analytics",
       category: "Python",
       tags: ["Python", "EDA"],
       shortDescription: "TODO: replace with my real details.",
@@ -363,6 +371,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "excel-dashboard-pivot-slicers",
       title: "Excel Dashboard with Pivot Tables and Slicers",
+      track: "Data Analytics",
       category: "Excel",
       tags: ["Excel", "Pivot Tables"],
       shortDescription: "TODO: replace with my real details.",
@@ -376,6 +385,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "ab-testing-analysis",
       title: "A/B Testing Analysis",
+      track: "Data Analytics",
       category: "Python",
       tags: ["Python", "Statistics", "A/B Testing"],
       shortDescription: "TODO: replace with my real details.",
@@ -389,6 +399,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "flood-landslide-prediction",
       title: "Flood & Landslide Prediction Capstone",
+      track: "AI/ML",
       category: "ML",
       tags: ["Python", "ML", "Geospatial"],
       shortDescription: "TODO: replace with my real final-year project details.",
@@ -402,6 +413,7 @@ export const portfolioData: PortfolioConfig = {
     {
       slug: "web-scraping-automated-report",
       title: "Web Scraping + Automated Report",
+      track: "Data Analytics",
       category: "Python",
       tags: ["Python", "Web Scraping", "Automation"],
       shortDescription: "TODO: replace with my real details.",
