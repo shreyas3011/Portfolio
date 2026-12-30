@@ -87,8 +87,7 @@ export function Navbar() {
             aria-label="Open command palette"
           >
             <Search className="h-3.5 w-3.5" />
-            <span>Jump to</span>
-            <span className="rounded border border-rule px-1.5 py-0.5 font-mono">Ctrl K</span>
+            <span>Search</span>
           </button>
           <ThemeToggle />
           <button

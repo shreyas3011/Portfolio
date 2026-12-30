@@ -9,6 +9,7 @@ export interface EducationItem {
   institution: string;
   period: string;
   grade: string;
+  documentUrl?: string;
 }
 
 export interface SkillCategory {
@@ -133,6 +134,18 @@ export const portfolioData: PortfolioConfig = {
       "Pursuing full-time opportunities in Data Analytics, Business Intelligence, Data Science, and Applied Machine Learning where analytical rigor and engineering discipline translate directly into measurable business impact.",
     education: [
       {
+        degree: "Higher Secondary Certificate (12th)",
+        institution: "Maharashtra State Board",
+        period: "2020 – 2022",
+        grade: "76%",
+      },
+      {
+        degree: "Secondary School Certificate (10th)",
+        institution: "Maharashtra State Board",
+        period: "2019 – 2020",
+        grade: "91%",
+      },
+      {
         degree: "Bachelor of Engineering (B.E) Artificial Intelligence and Data Science",
         institution: "Savitribai Phule Pune University (SPPU), Pune",
         period: "2022 – 2026",
@@ -143,12 +156,17 @@ export const portfolioData: PortfolioConfig = {
 
   skills: [
     {
-      category: "Languages",
-      items: ["Python (Pandas, NumPy, Matplotlib, SciPy)", "SQL"],
+      category: "Programming Languages",
+      items: ["Python", "SQL", "JavaScript", "TypeScript"],
     },
     {
-      category: "BI & Visualization",
+      category: "Data Analysis & Visualization",
       items: [
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "SciPy",
         "Power BI",
         "Looker Studio",
         "Tableau",
@@ -157,60 +175,55 @@ export const portfolioData: PortfolioConfig = {
         "Excel",
         "Pivot Tables",
         "Dashboard Development",
+        "Exploratory Data Analysis",
+        "Statistical Analysis",
       ],
     },
     {
-      category: "Data Analysis & Statistics",
+      category: "Databases",
       items: [
-        "Statistics",
-        "Exploratory Data Analysis (EDA)",
-        "Data Cleaning",
-        "Data Visualization",
-        "KPI Analysis",
-        "Business Metrics",
-        "Data Validation",
-        "A/B Testing",
-        "Regression Analysis",
-        "Trend & Variance Analysis",
+        "MySQL",
+        "PostgreSQL",
+        "Neo4j",
+        "OLTP",
+        "OLAP",
+        "Database Modeling",
       ],
     },
     {
-      category: "Business Intelligence & Reporting",
+      category: "Machine Learning",
       items: [
-        "Business Intelligence (BI)",
-        "Reporting",
-        "Storytelling with Data",
-        "ETL",
-        "Data Modeling",
-        "Database Management",
-        "Forecasting",
-        "Stakeholder Reporting",
-        "Trend Analysis",
-        "Root Cause Analysis",
-      ],
-    },
-    {
-      category: "AI & Machine Learning",
-      items: [
-        "TensorFlow",
         "Scikit-Learn",
-        "LLMs",
-        "Generative AI",
+        "TensorFlow",
         "Deep Learning",
         "NLP",
+        "Generative AI",
+        "LLMs",
         "RAG",
+        "Model Evaluation",
+        "Hyperparameter Tuning",
       ],
     },
     {
-      category: "Tools, Databases & Cloud",
+      category: "Business Intelligence",
+      items: [
+        "KPI Analysis",
+        "Data Modeling",
+        "ETL",
+        "Data Cleaning",
+        "Reporting",
+        "Forecasting",
+        "A/B Testing",
+        "Root Cause Analysis",
+        "Storytelling with Data",
+      ],
+    },
+    {
+      category: "Tools & Cloud",
       items: [
         "Git & GitHub",
         "GitHub Actions",
         "Docker",
-        "MySQL",
-        "PostgreSQL",
-        "Neo4j",
-        "OLTP/OLAP",
         "AWS (EC2/S3)",
         "Azure",
         "Linux",
@@ -428,23 +441,29 @@ export const portfolioData: PortfolioConfig = {
 
   experience: [
     {
-      company: "EcocomityChain AI",
-      role: "AI & ML Intern",
+      company: "CodeCompete.ai",
+      role: "Data Analyst Intern",
       employmentType: "Internship",
       location: "Remote",
+      startDate: "Sep 2026",
+      endDate: "Present",
+      responsibilities: [
+        "Working as a Data Analyst Intern with responsibilities and detailed achievements to be added.",
+      ],
+      technologies: ["Data Analysis", "SQL", "Python", "Data Visualization"],
+    },
+    {
+      company: "eCommunity Chennai",
+      role: "Machine Learning Intern",
+      employmentType: "Internship",
+      location: "Chennai, Tamil Nadu",
       startDate: "Jan 2026",
       endDate: "Mar 2026",
       responsibilities: [
         "Built Neo4j knowledge graph pipelines for supply chain disruption analysis, including schema design, data transformation, and graph querying.",
         "Supported AI/ML workflows through data preprocessing and graph-based insights for intelligent decision-making.",
       ],
-      technologies: [
-        "Neo4j",
-        "Knowledge Graphs",
-        "Python",
-        "Graph Querying",
-        "Data Preprocessing",
-      ],
+      technologies: ["Neo4j", "Knowledge Graphs", "Python", "Graph Querying", "Data Preprocessing"],
     },
     {
       company: "Design Techno SERVICES PVT LTD",
@@ -467,7 +486,7 @@ export const portfolioData: PortfolioConfig = {
       ],
     },
     {
-      company: "NeuAI Labs",
+      company: "Newerlabs",
       role: "Data Science Intern",
       employmentType: "Internship",
       location: "Pune, Maharashtra",
