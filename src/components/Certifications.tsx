@@ -51,7 +51,7 @@ export function Certifications() {
             ))}
           </ul>
 
-          {cert.credentialUrl ? (
+          {cert.credentialUrl && (
             <a
               href={cert.credentialUrl}
               target="_blank"
@@ -61,15 +61,6 @@ export function Certifications() {
               View Documents
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              title="Documents will be added later"
-              className="mt-5 inline-flex min-h-10 cursor-not-allowed items-center gap-2 rounded-md border border-rule px-4 py-2 text-sm font-medium text-ink-muted opacity-60"
-            >
-              View Documents
-            </button>
           )}
         </article>
       ))}

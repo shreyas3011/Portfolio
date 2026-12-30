@@ -28,7 +28,7 @@ export function About() {
           <p className="relative font-mono text-xs uppercase tracking-[0.14em] text-accent">What I bring</p>
           <div className="relative mt-5 grid grid-cols-2 gap-3">
             {[
-              { icon: Database, label: "Data engineering" },
+              { icon: Database, label: "Data cleaning & SQL" },
               { icon: BarChart3, label: "BI & dashboards" },
               { icon: LineChart, label: "Statistical analysis" },
               { icon: BrainCircuit, label: "Applied ML" },

@@ -127,12 +127,18 @@ export const portfolioData: PortfolioConfig = {
 
   about: {
     summary:
-      "Data Analyst with a strong foundation in SQL, Python, Power BI, Excel, and statistical analysis. Experienced in transforming raw data into actionable business insights through data cleaning, exploratory data analysis (EDA), KPI analysis, data modeling, and interactive dashboard development.",
+      "I'm a 2026 AI and Data Science graduate looking for Data Analyst roles. I work with SQL, Python, Power BI and Excel to clean data, find patterns and build dashboards that support decisions.",
     focusAreas:
-      "Skilled in automating data pipelines and delivering reports that support data-driven business decisions, with an AI/ML background spanning machine learning, deep learning, NLP, knowledge graphs, and generative AI workflows that strengthen predictive and diagnostic analytics.",
+      "I focus on cleaning data, finding useful patterns, and communicating results through clear reports and dashboards.",
     careerDirection:
-      "Pursuing full-time opportunities in Data Analytics, Business Intelligence, Data Science, and Applied Machine Learning where analytical rigor and engineering discipline translate directly into measurable business impact.",
+      "I'm targeting Data Analyst and Business Analyst roles where I can use analysis and dashboards to support clear business decisions.",
     education: [
+      {
+        degree: "Bachelor of Engineering (B.E) Artificial Intelligence and Data Science",
+        institution: "Savitribai Phule Pune University (SPPU), Pune",
+        period: "2022 – 2026",
+        grade: "CGPA: 8.23",
+      },
       {
         degree: "Higher Secondary Certificate (12th)",
         institution: "Maharashtra State Board",
@@ -144,12 +150,6 @@ export const portfolioData: PortfolioConfig = {
         institution: "Maharashtra State Board",
         period: "2019 – 2020",
         grade: "91%",
-      },
-      {
-        degree: "Bachelor of Engineering (B.E) Artificial Intelligence and Data Science",
-        institution: "Savitribai Phule Pune University (SPPU), Pune",
-        period: "2022 – 2026",
-        grade: "CGPA: 8.23",
       },
     ],
   },
@@ -447,10 +447,8 @@ export const portfolioData: PortfolioConfig = {
       location: "Remote",
       startDate: "Sep 2026",
       endDate: "Present",
-      responsibilities: [
-        "Working as a Data Analyst Intern with responsibilities and detailed achievements to be added.",
-      ],
-      technologies: ["Data Analysis", "SQL", "Python", "Data Visualization"],
+      responsibilities: [],
+      technologies: [],
     },
     {
       company: "eCommunity Chennai",

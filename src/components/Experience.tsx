@@ -26,22 +26,26 @@ export function Experience() {
             </div>
           </div>
 
-          <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary">
-            {item.responsibilities.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
+          {item.responsibilities.length > 0 && (
+            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary">
+              {item.responsibilities.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          )}
 
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tools and technologies">
-            {item.technologies.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-md border border-rule px-2.5 py-1 text-xs text-ink-muted"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
+          {item.technologies.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tools and technologies">
+              {item.technologies.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-md border border-rule px-2.5 py-1 text-xs text-ink-muted"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          )}
         </article>
       ))}
     </section>

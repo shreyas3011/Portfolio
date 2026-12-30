@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Eye, GraduationCap } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -42,26 +42,15 @@ export default function EducationPage() {
                 <span className="rounded-md border border-accent-border bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent">
                   {item.grade}
                 </span>
-                {item.documentUrl ? (
+                {item.documentUrl && (
                   <a
                     href={item.documentUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-md border border-rule px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-accent"
                   >
-                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                     View documents
                   </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    title="Document to be added"
-                    className="inline-flex cursor-not-allowed items-center gap-2 rounded-md border border-rule px-3 py-1.5 text-xs font-medium text-ink-muted opacity-60"
-                  >
-                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                    View documents
-                  </button>
                 )}
               </div>
             </div>
