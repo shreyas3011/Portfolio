@@ -7,7 +7,6 @@ import { portfolioData, type ProjectItem } from "@/data/portfolio";
 
 interface ProjectPageProps {
   params: { slug: string };
-  searchParams?: { track?: string };
 }
 
 function hasValue(value?: string): value is string {
@@ -53,18 +52,13 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
   };
 }
 
-export default function ProjectDetailPage({ params, searchParams }: ProjectPageProps) {
+export default function ProjectDetailPage({ params }: ProjectPageProps) {
   const project = getProject(params.slug);
   if (!project) {
     notFound();
   }
 
-  const requestedTrack = searchParams?.track;
-  const returnTrack =
-    requestedTrack === "AI/ML" || requestedTrack === "Data Analytics"
-      ? requestedTrack
-      : project.track;
-  const backHref = `/projects?track=${encodeURIComponent(returnTrack)}`;
+  const backHref = "/projects";
   const links = projectLinks(project);
   const githubUrl = hasValue(project.links?.github) ? project.links.github : undefined;
   const dashboardDemoUrl = hasValue(project.links?.demo ?? project.links?.dashboard)
@@ -148,6 +142,14 @@ export default function ProjectDetailPage({ params, searchParams }: ProjectPageP
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
               Dashboard Demo
             </a>
+          )}
+          {project.findings !== undefined && (
+            <Link
+              href="#results"
+              className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              View Results
+            </Link>
           )}
         </div>
 
@@ -389,18 +391,24 @@ export default function ProjectDetailPage({ params, searchParams }: ProjectPageP
             </section>
           )}
 
-          {hasItems(project.findings) && (
+          {project.findings !== undefined && (
             <section id="results" aria-labelledby="results-heading" className="scroll-mt-24">
               <h2 id="results-heading" className="text-xl font-semibold text-ink">
                 Results
               </h2>
-              <ul className="mt-4 space-y-3">
-                {project.findings.filter(hasValue).map((finding) => (
-                  <li key={finding} className="rounded-lg border border-rule bg-surface p-4 text-sm leading-relaxed text-ink-secondary">
-                    {finding}
-                  </li>
-                ))}
-              </ul>
+              {hasItems(project.findings) ? (
+                <ul className="mt-4 space-y-3">
+                  {project.findings.filter(hasValue).map((finding) => (
+                    <li key={finding} className="rounded-lg border border-rule bg-surface p-4 text-sm leading-relaxed text-ink-secondary">
+                      {finding}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm text-ink-secondary">
+                  Results will be added soon.
+                </p>
+              )}
             </section>
           )}
 

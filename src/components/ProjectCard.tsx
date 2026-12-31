@@ -12,7 +12,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const caseStudyHref = `/projects/${project.slug}?track=${encodeURIComponent(project.track)}`;
+  const caseStudyHref = `/projects/${project.slug}`;
   const thumbnail = hasValue(project.thumbnail) ? project.thumbnail : undefined;
   const tools = (project.tools ?? project.stack ?? []).filter(hasValue).slice(0, 5);
   const cardSummary =
@@ -24,7 +24,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const liveUrl = dashboardUrl ?? demoUrl;
 
   return (
-    <article className="flex h-full flex-col justify-between rounded-lg border border-rule bg-surface p-5">
+    <article className="flex h-full min-w-0 flex-col justify-between rounded-lg border border-rule bg-surface p-5">
       <div>
         {thumbnail && (
           <div className="mb-5 overflow-hidden rounded-md border border-rule bg-paper">
@@ -75,6 +75,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
             className="inline-flex items-center gap-1 font-medium text-accent transition-colors hover:text-accent-hover"
           >
             <span>Case Study</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
+        {project.findings !== undefined && (
+          <Link
+            href={`${caseStudyHref}#results`}
+            className="inline-flex items-center gap-1 font-medium text-ink-secondary transition-colors hover:text-accent"
+          >
+            <span>View Results</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         )}

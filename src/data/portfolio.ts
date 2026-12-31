@@ -303,7 +303,7 @@ export const portfolioData: PortfolioConfig = {
       ],
       links: {
         caseStudy: true,
-        github: "[ADD]",
+        github: "https://github.com/shreyas3011/Banking_Data_Analysis",
         demo: "[ADD]",
         preprocessingNotebook: "[ADD]",
         edaNotebook: "[ADD]",
@@ -414,79 +414,6 @@ export const portfolioData: PortfolioConfig = {
         "An end-to-end analysis of banking client data, from raw CSV to an interactive Power BI dashboard.",
       thumbnail: "[ADD]",
       thumbnailAlt: "Banking client segmentation dashboard screenshot",
-    },
-    {
-      slug: "aps-sensors-predictive-diagnostics",
-      title: "Config-Driven Predictive Diagnostics Pipeline for APS Sensors",
-      track: "AI/ML",
-      category: "Machine Learning & MLOps",
-      tags: ["Python", "ML", "Docker", "AWS"],
-      metrics: ["99.6% accuracy"],
-      featured: true,
-      order: 1,
-      problem:
-        "Build a modular predictive maintenance pipeline for high-dimensional, imbalanced Air Pressure System sensor data.",
-      result:
-        "Achieved 99.6% accuracy on APS failure prediction using cost-sensitive evaluation.",
-      work: "Designed and deployed a config-driven sensor failure prediction pipeline.",
-      tools: [
-        "Python",
-        "Pandas",
-        "Scikit-Learn",
-        "XGBoost",
-        "Docker",
-        "AWS",
-      ],
-      links: {
-        caseStudy: true,
-        github: "[ADD]",
-        demo: "[ADD]",
-        dashboard: "[ADD]",
-        sql: "[ADD]",
-        dashboardFile: "[ADD]",
-      },
-      questions: ["[ADD]"],
-      data: {
-        source: "[ADD]",
-        size: "[ADD]",
-        type: "[ADD]",
-      },
-      process: [
-        "Built a modular APS failure prediction pipeline with data cleaning and feature engineering.",
-        "Optimized XGBoost with imbalance handling and cost-sensitive evaluation.",
-        "Containerized the pipeline with Docker and configured AWS CI/CD deployment.",
-      ],
-      findings: [
-        "Achieved 99.6% accuracy on APS failure prediction using cost-sensitive evaluation.",
-      ],
-      recommendations: ["[ADD]"],
-      shortDescription:
-        "Modular, config-driven Air Pressure System (APS) sensor failure prediction pipeline with cost-sensitive XGBoost optimization, Docker containerization, and AWS CI/CD deployment.",
-      problemObjective:
-        "Build a modular, production-ready predictive maintenance pipeline capable of handling high-dimensional, imbalanced APS sensor data and automating testing and cloud inference.",
-      contributionSummary:
-        "Designed the modular preprocessing and feature engineering workflow, optimized XGBoost with imbalance handling and cost-sensitive evaluation, and deployed the containerized service to AWS via GitHub Actions.",
-      approachDetails: [
-        "Built a modular APS failure prediction pipeline incorporating data cleaning, feature engineering, and EDA of high-dimensional sensor data.",
-        "Optimized XGBoost using KNN Imputer, RobustScaler, SMOTE-Tomek resampling, and cost-sensitive evaluation.",
-        "Containerized the pipeline with Docker and configured GitHub Actions CI/CD for automated testing and deployment on AWS (EC2/S3) and Linux.",
-      ],
-      evaluationAndOutcome: [
-        "Achieved 99.6% accuracy on APS failure prediction using cost-sensitive evaluation.",
-        "Automated testing and scalable cloud inference workflow on AWS.",
-      ],
-      stack: [
-        "Python",
-        "Scikit-Learn",
-        "XGBoost",
-        "Docker",
-        "AWS (EC2/S3)",
-        "GitHub Actions",
-        "Linux",
-      ],
-      // Add repositoryUrl and demoUrl once confirmed
-      repositoryUrl: undefined,
-      demoUrl: undefined,
     },
     {
       slug: "sales-superstore-performance-dashboard",
