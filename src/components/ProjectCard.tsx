@@ -3,21 +3,35 @@ import Image from "next/image";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 
+function hasValue(value?: string): value is string {
+  return Boolean(value?.trim() && !/^\[ADD\]$/i.test(value.trim()));
+}
+
 interface ProjectCardProps {
   project: ProjectItem;
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const caseStudyHref = `/projects/${project.slug}?track=${encodeURIComponent(project.track)}`;
+  const thumbnail = hasValue(project.thumbnail) ? project.thumbnail : undefined;
+  const tools = (project.tools ?? project.stack ?? []).filter(hasValue).slice(0, 5);
+  const dashboardUrl = hasValue(project.links?.dashboard)
+    ? project.links.dashboard
+    : undefined;
+  const demoUrl = hasValue(project.links?.demo) ? project.links.demo : undefined;
+  const liveUrl = dashboardUrl ?? demoUrl;
+
   return (
-    <article className="flex flex-col justify-between rounded-lg border border-rule bg-surface p-5">
+    <article className="flex h-full flex-col justify-between rounded-lg border border-rule bg-surface p-5">
       <div>
-        {project.thumbnail && (
+        {thumbnail && (
           <div className="mb-5 overflow-hidden rounded-md border border-rule bg-paper">
             <Image
-              src={project.thumbnail}
+              src={thumbnail}
               alt={project.thumbnailAlt || `${project.title} preview`}
               width={640}
               height={360}
+              sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
               className="h-44 w-full object-cover"
             />
           </div>
@@ -26,45 +40,53 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <p className="text-sm font-medium text-accent">{project.category}</p>
 
         <h2 className="mt-2 text-lg font-semibold tracking-tight text-ink">
-          <Link
-            href={`/projects/${project.slug}`}
-            prefetch
-            className="transition-colors hover:text-accent"
-          >
+          <Link href={caseStudyHref} prefetch className="transition-colors hover:text-accent">
             {project.title}
           </Link>
         </h2>
 
-        <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-          {project.shortDescription}
-        </p>
+        {hasValue(project.problem) && (
+          <p className="mt-3 truncate text-sm leading-relaxed text-ink-secondary">
+            <span className="font-medium text-ink">Problem:</span> {project.problem}
+          </p>
+        )}
 
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-md border border-rule px-2.5 py-1 text-xs text-ink-muted"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
+        {hasValue(project.result) && (
+          <p className="mt-2 truncate text-sm leading-relaxed text-ink-secondary">
+            <span className="font-medium text-ink">Result:</span> {project.result}
+          </p>
+        )}
+
+        {tools.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">
+            {tools.map((tech) => (
+              <li
+                key={tech}
+                className="rounded-md border border-rule px-2.5 py-1 text-xs text-ink-muted"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4 text-sm">
-        <Link
-          href={`/projects/${project.slug}`}
-          prefetch
-          className="inline-flex items-center gap-1 font-medium text-accent transition-colors hover:text-accent-hover"
-        >
-          <span>View Details</span>
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        {project.links?.caseStudy && (
+          <Link
+            href={caseStudyHref}
+            prefetch
+            className="inline-flex items-center gap-1 font-medium text-accent transition-colors hover:text-accent-hover"
+          >
+            <span>Case Study</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
 
         <div className="flex flex-wrap items-center gap-4 text-xs text-ink-secondary">
-          {project.repositoryUrl ? (
+          {hasValue(project.links?.github) ? (
             <a
-              href={project.repositoryUrl}
+              href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
@@ -74,17 +96,17 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </a>
           ) : null}
 
-          {project.demoUrl && (
+          {liveUrl ? (
             <a
-              href={project.demoUrl}
+              href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Live Demo</span>
+              <span>{dashboardUrl ? "Live Dashboard" : "Demo"}</span>
             </a>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

@@ -22,17 +22,39 @@ export interface ProjectItem {
   title: string;
   track: "Data Analytics" | "AI/ML";
   category: string;
+  featured?: boolean;
+  order?: number;
+  problem?: string;
+  result?: string;
+  work?: string;
+  tools?: string[];
+  links?: {
+    caseStudy?: boolean;
+    github?: string;
+    demo?: string;
+    dashboard?: string;
+    sql?: string;
+    dashboardFile?: string;
+  };
+  questions?: string[];
+  data?: {
+    source?: string;
+    size?: string;
+    type?: string;
+  };
+  process?: string[];
+  findings?: string[];
+  recommendations?: string[];
   tags?: string[];
-  shortDescription: string;
-  problemObjective: string;
-  contributionSummary: string;
-  approachDetails: string[];
-  evaluationAndOutcome: string[];
-  stack: string[];
+  shortDescription?: string;
+  problemObjective?: string;
+  contributionSummary?: string;
+  approachDetails?: string[];
+  evaluationAndOutcome?: string[];
+  stack?: string[];
   metrics?: string[];
   placeholder?: boolean;
   date?: string;
-  featured?: boolean;
   thumbnail?: string;
   thumbnailAlt?: string;
   repositoryUrl?: string;
@@ -240,6 +262,34 @@ export const portfolioData: PortfolioConfig = {
       tags: ["Power BI", "SQL", "Python"],
       metrics: ["0.63 risk-income correlation", "40+ engineered features", "13 DAX measures"],
       featured: true,
+      order: 1,
+      problem: "[ADD]",
+      result: "[ADD]",
+      work:
+        "End-to-end banking client data pipeline, multi-domain SQL analysis, correlation modeling across 40+ engineered features, and a star-schema Power BI dashboard with advisor-level drill-through.",
+      tools: ["Python", "Pandas", "SQL", "Power BI", "DAX", "Jupyter Notebook"],
+      links: {
+        caseStudy: true,
+        github: "[ADD]",
+        demo: "[ADD]",
+        dashboard: "[ADD]",
+        sql: "[ADD]",
+        dashboardFile: "[ADD]",
+      },
+      questions: ["[ADD]"],
+      data: {
+        source: "[ADD]",
+        size: "[ADD]",
+        type: "[ADD]",
+      },
+      process: [
+        "Cleaned banking client records with Python and Pandas.",
+        "Analyzed multiple business domains using SQL.",
+        "Modeled relationships across 40+ engineered features.",
+        "Built a star-schema Power BI dashboard with advisor-level drill-through.",
+      ],
+      findings: ["[ADD]"],
+      recommendations: ["[ADD]"],
       shortDescription:
         "End-to-end banking client data pipeline, multi-domain SQL analysis, correlation modeling across 40+ engineered features, and a star-schema Power BI dashboard with advisor-level drill-through.",
       problemObjective:
@@ -269,6 +319,43 @@ export const portfolioData: PortfolioConfig = {
       tags: ["Python", "ML", "Docker", "AWS"],
       metrics: ["99.6% accuracy"],
       featured: true,
+      order: 1,
+      problem:
+        "Build a modular predictive maintenance pipeline for high-dimensional, imbalanced Air Pressure System sensor data.",
+      result:
+        "Achieved 99.6% accuracy on APS failure prediction using cost-sensitive evaluation.",
+      work: "Designed and deployed a config-driven sensor failure prediction pipeline.",
+      tools: [
+        "Python",
+        "Pandas",
+        "Scikit-Learn",
+        "XGBoost",
+        "Docker",
+        "AWS",
+      ],
+      links: {
+        caseStudy: true,
+        github: "[ADD]",
+        demo: "[ADD]",
+        dashboard: "[ADD]",
+        sql: "[ADD]",
+        dashboardFile: "[ADD]",
+      },
+      questions: ["[ADD]"],
+      data: {
+        source: "[ADD]",
+        size: "[ADD]",
+        type: "[ADD]",
+      },
+      process: [
+        "Built a modular APS failure prediction pipeline with data cleaning and feature engineering.",
+        "Optimized XGBoost with imbalance handling and cost-sensitive evaluation.",
+        "Containerized the pipeline with Docker and configured AWS CI/CD deployment.",
+      ],
+      findings: [
+        "Achieved 99.6% accuracy on APS failure prediction using cost-sensitive evaluation.",
+      ],
+      recommendations: ["[ADD]"],
       shortDescription:
         "Modular, config-driven Air Pressure System (APS) sensor failure prediction pipeline with cost-sensitive XGBoost optimization, Docker containerization, and AWS CI/CD deployment.",
       problemObjective:
