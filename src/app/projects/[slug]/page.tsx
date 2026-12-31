@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
-import { portfolioData } from "@/data/portfolio";
+import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ProjectImage } from "@/components/ProjectImage";
+import { portfolioData, type ProjectItem } from "@/data/portfolio";
 
 interface ProjectPageProps {
   params: { slug: string };
@@ -11,7 +11,7 @@ interface ProjectPageProps {
 }
 
 function hasValue(value?: string): value is string {
-  return Boolean(value?.trim() && !/^\[ADD\]$/i.test(value.trim()));
+  return Boolean(value?.trim() && !/^\[ADD(?:\s*:[^\]]*)?\]$/i.test(value.trim()));
 }
 
 function hasItems(items?: string[]): items is string[] {
@@ -22,6 +22,18 @@ function getProject(slug: string) {
   return portfolioData.projects.find(
     (project) => project.slug === slug && !project.placeholder,
   );
+}
+
+function projectLinks(project: ProjectItem) {
+  const links = project.links;
+  return [
+    { label: "GitHub repository", href: links?.github, kind: "github" },
+    { label: "Dashboard Demo", href: links?.demo ?? links?.dashboard, kind: "external" },
+    { label: "Preprocessing notebook", href: links?.preprocessingNotebook, kind: "external" },
+    { label: "EDA notebook", href: links?.edaNotebook, kind: "external" },
+    { label: "SQL folder", href: links?.sqlFolder ?? links?.sql, kind: "external" },
+    { label: "Power BI file", href: links?.dashboardFile, kind: "external" },
+  ].filter((link) => hasValue(link.href));
 }
 
 export function generateStaticParams() {
@@ -37,7 +49,7 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
   }
   return {
     title: project.title,
-    description: project.shortDescription ?? project.work ?? project.title,
+    description: project.shortDescription ?? project.title,
   };
 }
 
@@ -53,22 +65,33 @@ export default function ProjectDetailPage({ params, searchParams }: ProjectPageP
       ? requestedTrack
       : project.track;
   const backHref = `/projects?track=${encodeURIComponent(returnTrack)}`;
-  const summary = [
-    { label: "Problem", value: project.problem },
-    { label: "My work", value: project.work ?? project.shortDescription },
-    { label: "Result", value: project.result },
-  ].filter((item) => hasValue(item.value));
-  const process = project.process ?? project.approachDetails ?? [];
-  const dataDetails = [
-    { label: "Source", value: project.data?.source },
-    { label: "Size", value: project.data?.size },
-    { label: "Data type", value: project.data?.type },
-  ].filter((item) => hasValue(item.value));
-  const tools = (project.tools ?? project.stack ?? []).filter(hasValue);
-  const thumbnail = hasValue(project.thumbnail) ? project.thumbnail : undefined;
+  const links = projectLinks(project);
+  const githubUrl = hasValue(project.links?.github) ? project.links.github : undefined;
+  const dashboardDemoUrl = hasValue(project.links?.demo ?? project.links?.dashboard)
+    ? project.links?.demo ?? project.links?.dashboard
+    : undefined;
+  const hasData =
+    hasValue(project.data?.source) ||
+    hasValue(project.data?.type) ||
+    hasValue(project.data?.rawRows) ||
+    hasValue(project.data?.cleanedRows);
+  const sections = [
+    { id: "overview", label: "Overview", visible: true },
+    { id: "business-questions", label: "Business Questions", visible: hasItems(project.questions) },
+    { id: "data", label: "Data", visible: hasData },
+    { id: "process", label: "Process", visible: Boolean(project.processSteps?.length) },
+    { id: "dashboard", label: "Dashboard", visible: Boolean(project.dashboardPages?.length) },
+    { id: "results", label: "Results", visible: hasItems(project.findings) },
+    {
+      id: "recommendations",
+      label: "Recommendations",
+      visible: hasItems(project.recommendations),
+    },
+    { id: "links", label: "Links & Files", visible: links.length > 0 },
+  ].filter((section) => section.visible);
 
   return (
-    <article className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
+    <article className="mx-auto max-w-7xl px-6 py-10 sm:px-8 sm:py-14">
       <Link
         href={backHref}
         className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-accent"
@@ -77,214 +100,359 @@ export default function ProjectDetailPage({ params, searchParams }: ProjectPageP
         <span>Back to Projects</span>
       </Link>
 
-      <header className="mt-8 border-b border-rule pb-8">
+      <header className="mt-7 border-b border-rule pb-8">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
           {project.category}
         </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-2 max-w-4xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           {project.title}
         </h1>
+        {hasValue(project.shortDescription) && (
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-secondary">
+            {project.shortDescription}
+          </p>
+        )}
+
+        {project.tools?.some(hasValue) && (
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools used">
+            {project.tools.filter(hasValue).map((tool) => (
+              <li
+                key={tool}
+                className="rounded-md border border-rule bg-surface px-2.5 py-1 text-xs text-ink-secondary"
+              >
+                {tool}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              GitHub
+            </a>
+          )}
+          {dashboardDemoUrl && (
+            <a
+              href={dashboardDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              Dashboard Demo
+            </a>
+          )}
+        </div>
+
+        <div className="mt-8">
+          <ProjectImage
+            src={project.thumbnail}
+            alt={project.thumbnailAlt || `${project.title} dashboard`}
+            placeholderLabel="Main dashboard"
+            className="aspect-video w-full"
+          />
+        </div>
       </header>
 
-      <div className="mt-10 space-y-10">
-        {summary.length > 0 && (
-          <section aria-labelledby="project-summary">
-            <h2 id="project-summary" className="text-xl font-semibold text-ink">
-              Summary
-            </h2>
-            <dl className="mt-4 space-y-4">
-              {summary.map((item) => (
-                <div key={item.label}>
-                  <dt className="text-sm font-semibold text-ink">{item.label}</dt>
-                  <dd className="mt-1 text-base leading-relaxed text-ink-secondary">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
+      {project.atGlance && project.atGlance.length > 0 && (
+        <section className="mt-7" aria-label="At a glance">
+          <h2 className="sr-only">At a glance</h2>
+          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {project.atGlance.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-rule bg-surface px-4 py-4 sm:px-5"
+              >
+                <dd className="text-2xl font-semibold tracking-tight text-ink">
+                  {item.value}
+                </dd>
+                <dt className="mt-1 text-sm text-ink-muted">{item.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
-        {hasItems(project.questions) && (
-          <section aria-labelledby="business-questions">
-            <h2 id="business-questions" className="text-xl font-semibold text-ink">
-              Business Questions
-            </h2>
-            <ul className="mt-3 space-y-2 text-base leading-relaxed text-ink-secondary">
-              {project.questions.filter(hasValue).map((question) => (
-                <li key={question} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>{question}</span>
+      <div className="mt-10 grid gap-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12">
+        <aside className="hidden lg:block">
+          <nav
+            aria-label="On this page"
+            className="sticky top-24 rounded-xl border border-rule bg-surface p-4"
+          >
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+              On this page
+            </p>
+            <ul className="space-y-1">
+              {sections.map((section) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    className="block rounded-md px-2.5 py-2 text-sm text-ink-secondary transition-colors hover:bg-accent-soft hover:text-accent"
+                  >
+                    {section.label}
+                  </a>
                 </li>
               ))}
             </ul>
-          </section>
-        )}
+          </nav>
+        </aside>
 
-        {dataDetails.length > 0 && (
-          <section aria-labelledby="project-data">
-            <h2 id="project-data" className="text-xl font-semibold text-ink">
-              Data
+        <div className="min-w-0 space-y-12">
+          <section id="overview" aria-labelledby="overview-heading" className="scroll-mt-24">
+            <h2 id="overview-heading" className="text-xl font-semibold text-ink">
+              Overview
             </h2>
-            <dl className="mt-3 grid gap-4 sm:grid-cols-3">
-              {dataDetails.map((item) => (
-                <div key={item.label} className="rounded-lg border border-rule bg-surface p-4">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-ink-muted">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1 text-sm text-ink-secondary">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
-
-        {hasItems(process) && (
-          <section aria-labelledby="project-process">
-            <h2 id="project-process" className="text-xl font-semibold text-ink">
-              Process
-            </h2>
-            <ul className="mt-3 space-y-3 text-base leading-relaxed text-ink-secondary">
-              {process.filter(hasValue).map((step) => (
-                <li key={step} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {(hasItems(project.findings) || thumbnail) && (
-          <section aria-labelledby="project-results">
-            <h2 id="project-results" className="text-xl font-semibold text-ink">
-              Results
-            </h2>
-            {thumbnail && (
-              <Image
-                src={thumbnail}
-                alt={project.thumbnailAlt || `${project.title} results`}
-                width={1200}
-                height={675}
-                sizes="(min-width: 896px) 832px, 100vw"
-                className="mt-4 w-full rounded-xl border border-rule object-cover"
-              />
+            {hasValue(project.shortDescription) && (
+              <p className="mt-3 text-base leading-relaxed text-ink-secondary">
+                {project.shortDescription}
+              </p>
             )}
-            {hasItems(project.findings) && (
-              <ul className="mt-3 space-y-3 text-base leading-relaxed text-ink-secondary">
-                {project.findings.filter(hasValue).map((finding) => (
-                  <li key={finding} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{finding}</span>
+            {hasValue(project.problem) && (
+              <div className="mt-5 rounded-xl border border-accent/20 bg-accent-soft p-5">
+                <h3 className="text-sm font-semibold text-ink">Problem</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  {project.problem}
+                </p>
+              </div>
+            )}
+          </section>
+
+          {hasItems(project.questions) && (
+            <section
+              id="business-questions"
+              aria-labelledby="business-questions-heading"
+              className="scroll-mt-24"
+            >
+              <h2 id="business-questions-heading" className="text-xl font-semibold text-ink">
+                Business Questions
+              </h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {project.questions.filter(hasValue).map((question, index) => (
+                  <li
+                    key={question}
+                    className="flex gap-3 rounded-xl border border-rule bg-surface p-4 text-sm leading-relaxed text-ink-secondary"
+                  >
+                    <span className="font-mono text-xs font-medium text-accent">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{question}</span>
                   </li>
                 ))}
               </ul>
-            )}
-          </section>
-        )}
+            </section>
+          )}
 
-        {hasItems(project.recommendations) && (
-          <section aria-labelledby="project-recommendations">
-            <h2 id="project-recommendations" className="text-xl font-semibold text-ink">
-              Recommendations
-            </h2>
-            <ul className="mt-3 space-y-3 text-base leading-relaxed text-ink-secondary">
-              {project.recommendations.filter(hasValue).map((recommendation) => (
-                <li key={recommendation} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>{recommendation}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+          {hasData && (
+            <section id="data" aria-labelledby="data-heading" className="scroll-mt-24">
+              <h2 id="data-heading" className="text-xl font-semibold text-ink">
+                Data
+              </h2>
+              {hasValue(project.data?.source) && (
+                <p className="mt-3 text-sm text-ink-secondary">
+                  <span className="font-semibold text-ink">Source:</span> {project.data.source}
+                </p>
+              )}
+              {hasValue(project.data?.type) && (
+                <p className="mt-2 text-sm text-ink-secondary">
+                  <span className="font-semibold text-ink">Dataset:</span> {project.data.type}
+                </p>
+              )}
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-rule bg-surface p-5">
+                  <h3 className="text-sm font-semibold text-ink">Raw file</h3>
+                  <p className="mt-3 text-sm text-ink-secondary">
+                    {project.data?.rawRows} rows
+                    {hasValue(project.data?.rawColumns) && ` · ${project.data.rawColumns} columns`}
+                  </p>
+                  <p className="mt-2 text-xs text-ink-muted">
+                    Contains missing values and duplicate client IDs.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-rule bg-surface p-5">
+                  <h3 className="text-sm font-semibold text-ink">Cleaned file</h3>
+                  <p className="mt-3 text-sm text-ink-secondary">
+                    {project.data?.cleanedRows} rows
+                    {hasValue(project.data?.cleanedColumns) &&
+                      ` · ${project.data.cleanedColumns} columns`}
+                  </p>
+                  <p className="mt-2 text-xs text-ink-muted">
+                    One row per client.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
 
-        {tools.length > 0 && (
-          <section aria-labelledby="project-tools">
-            <h2 id="project-tools" className="text-xl font-semibold text-ink">
-              Tools
-            </h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {tools.map((tool) => (
-                <li
-                  key={tool}
-                  className="rounded border border-rule bg-surface px-3 py-1 font-mono text-xs text-ink-secondary"
+          {project.processSteps && project.processSteps.length > 0 && (
+            <section id="process" aria-labelledby="process-heading" className="scroll-mt-24">
+              <h2 id="process-heading" className="text-xl font-semibold text-ink">
+                Process
+              </h2>
+              {project.pipeline && project.pipeline.length > 0 && (
+                <ol
+                  aria-label="Analysis pipeline"
+                  className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-rule bg-surface p-4"
                 >
-                  {tool}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+                  {project.pipeline.map((stage, index) => (
+                    <li key={stage} className="flex items-center gap-2">
+                      <span className="rounded-md bg-accent-soft px-3 py-2 text-sm font-medium text-ink">
+                        {stage}
+                      </span>
+                      {index < project.pipeline!.length - 1 && (
+                        <ArrowRight
+                          className="h-4 w-4 text-ink-muted"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <ol className="mt-5 space-y-4">
+                {project.processSteps.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className="rounded-xl border border-rule bg-surface p-5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-semibold text-ink">
+                        <span className="mr-2 font-mono text-xs text-accent">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        {" "}{step.title}
+                      </h3>
+                      {hasValue(step.tools) && (
+                        <span className="font-mono text-xs text-ink-muted">
+                          {step.tools}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                      {step.description}
+                    </p>
+                    {step.details && step.details.length > 0 && (
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {step.details.map((detail) => (
+                          <li
+                            key={detail}
+                            className="rounded-md border border-rule px-2.5 py-1 text-xs text-ink-secondary"
+                          >
+                            {detail}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
-        {(hasValue(project.links?.github) ||
-          hasValue(project.links?.sql) ||
-          hasValue(project.links?.dashboardFile) ||
-          hasValue(project.links?.dashboard) ||
-          hasValue(project.links?.demo)) && (
-          <section aria-labelledby="project-links">
-            <h2 id="project-links" className="text-xl font-semibold text-ink">
-              Project Links
-            </h2>
-            <div className="mt-3 flex flex-wrap gap-3">
-              {hasValue(project.links?.github) && (
-                <a
-                  href={project.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-                >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  Code
-                </a>
-              )}
-              {hasValue(project.links?.sql) && (
-                <a
-                  href={project.links.sql}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
-                >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  SQL Queries
-                </a>
-              )}
-              {hasValue(project.links?.dashboardFile) && (
-                <a
-                  href={project.links.dashboardFile}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
-                >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  Dashboard File
-                </a>
-              )}
-              {hasValue(project.links?.dashboard) && (
-                <a
-                  href={project.links.dashboard}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
-                >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  Live Dashboard
-                </a>
-              )}
-              {hasValue(project.links?.demo) && (
-                <a
-                  href={project.links.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
-                >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  Demo
-                </a>
-              )}
-            </div>
-          </section>
-        )}
+          {project.dashboardPages && project.dashboardPages.length > 0 && (
+            <section
+              id="dashboard"
+              aria-labelledby="dashboard-heading"
+              className="scroll-mt-24"
+            >
+              <h2 id="dashboard-heading" className="text-xl font-semibold text-ink">
+                Dashboard
+              </h2>
+              <div className="mt-4 grid gap-5 md:grid-cols-2">
+                {project.dashboardPages.map((page) => (
+                  <figure
+                    key={page.title}
+                    className="overflow-hidden rounded-xl border border-rule bg-surface"
+                  >
+                    <ProjectImage
+                      src={page.image}
+                      alt={page.alt || `${page.title} dashboard screenshot`}
+                      placeholderLabel={`${page.title} dashboard`}
+                      className="aspect-video w-full rounded-none border-0"
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                    <figcaption className="p-4">
+                      <h3 className="font-semibold text-ink">{page.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+                        {page.caption}
+                      </p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {hasItems(project.findings) && (
+            <section id="results" aria-labelledby="results-heading" className="scroll-mt-24">
+              <h2 id="results-heading" className="text-xl font-semibold text-ink">
+                Results
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {project.findings.filter(hasValue).map((finding) => (
+                  <li key={finding} className="rounded-lg border border-rule bg-surface p-4 text-sm leading-relaxed text-ink-secondary">
+                    {finding}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {hasItems(project.recommendations) && (
+            <section
+              id="recommendations"
+              aria-labelledby="recommendations-heading"
+              className="scroll-mt-24"
+            >
+              <h2 id="recommendations-heading" className="text-xl font-semibold text-ink">
+                Recommendations
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {project.recommendations.filter(hasValue).map((recommendation) => (
+                  <li
+                    key={recommendation}
+                    className="rounded-lg border border-rule bg-surface p-4 text-sm leading-relaxed text-ink-secondary"
+                  >
+                    {recommendation}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {links.length > 0 && (
+            <section id="links" aria-labelledby="links-heading" className="scroll-mt-24">
+              <h2 id="links-heading" className="text-xl font-semibold text-ink">
+                Links & Files
+              </h2>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
+                    >
+                      {link.kind === "github" ? (
+                        <Github className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      )}
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       </div>
     </article>
   );

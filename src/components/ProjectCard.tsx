@@ -4,7 +4,7 @@ import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 
 function hasValue(value?: string): value is string {
-  return Boolean(value?.trim() && !/^\[ADD\]$/i.test(value.trim()));
+  return Boolean(value?.trim() && !/^\[ADD(?:\s*:[^\]]*)?\]$/i.test(value.trim()));
 }
 
 interface ProjectCardProps {
@@ -15,6 +15,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const caseStudyHref = `/projects/${project.slug}?track=${encodeURIComponent(project.track)}`;
   const thumbnail = hasValue(project.thumbnail) ? project.thumbnail : undefined;
   const tools = (project.tools ?? project.stack ?? []).filter(hasValue).slice(0, 5);
+  const cardSummary =
+    project.cardDescription ?? project.problem ?? project.shortDescription;
   const dashboardUrl = hasValue(project.links?.dashboard)
     ? project.links.dashboard
     : undefined;
@@ -45,15 +47,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </Link>
         </h2>
 
-        {hasValue(project.problem) && (
+        {hasValue(cardSummary) && (
           <p className="mt-3 truncate text-sm leading-relaxed text-ink-secondary">
-            <span className="font-medium text-ink">Problem:</span> {project.problem}
-          </p>
-        )}
-
-        {hasValue(project.result) && (
-          <p className="mt-2 truncate text-sm leading-relaxed text-ink-secondary">
-            <span className="font-medium text-ink">Result:</span> {project.result}
+            {cardSummary}
           </p>
         )}
 

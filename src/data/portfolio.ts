@@ -27,6 +27,7 @@ export interface ProjectItem {
   problem?: string;
   result?: string;
   work?: string;
+  cardDescription?: string;
   tools?: string[];
   links?: {
     caseStudy?: boolean;
@@ -35,14 +36,38 @@ export interface ProjectItem {
     dashboard?: string;
     sql?: string;
     dashboardFile?: string;
+    preprocessingNotebook?: string;
+    edaNotebook?: string;
+    sqlFolder?: string;
   };
   questions?: string[];
   data?: {
     source?: string;
     size?: string;
     type?: string;
+    rawRows?: string;
+    rawColumns?: string;
+    cleanedRows?: string;
+    cleanedColumns?: string;
   };
   process?: string[];
+  processSteps?: {
+    title: string;
+    tools?: string;
+    description: string;
+    details?: string[];
+  }[];
+  pipeline?: string[];
+  dashboardPages?: {
+    title: string;
+    caption: string;
+    image?: string;
+    alt?: string;
+  }[];
+  atGlance?: {
+    label: string;
+    value: string;
+  }[];
   findings?: string[];
   recommendations?: string[];
   tags?: string[];
@@ -260,56 +285,135 @@ export const portfolioData: PortfolioConfig = {
       track: "Data Analytics",
       category: "Data Analytics & BI",
       tags: ["Power BI", "SQL", "Python"],
-      metrics: ["0.63 risk-income correlation", "40+ engineered features", "13 DAX measures"],
       featured: true,
       order: 1,
-      problem: "[ADD]",
-      result: "[ADD]",
-      work:
-        "End-to-end banking client data pipeline, multi-domain SQL analysis, correlation modeling across 40+ engineered features, and a star-schema Power BI dashboard with advisor-level drill-through.",
-      tools: ["Python", "Pandas", "SQL", "Power BI", "DAX", "Jupyter Notebook"],
+      problem:
+        "A bank needs a clear view of who its clients are, their deposits, loans, risk and product use, to support segmentation, cross-selling and risk monitoring.",
+      result: "",
+      cardDescription:
+        "43-column cleaned dataset, correlation analysis, 65 SQL queries, and a five-page Power BI dashboard.",
+      tools: [
+        "Python",
+        "Pandas",
+        "SQL",
+        "Power BI",
+        "DAX",
+        "Jupyter Notebook",
+        "scikit-learn",
+      ],
       links: {
         caseStudy: true,
         github: "[ADD]",
         demo: "[ADD]",
-        dashboard: "[ADD]",
-        sql: "[ADD]",
+        preprocessingNotebook: "[ADD]",
+        edaNotebook: "[ADD]",
+        sqlFolder: "[ADD]",
         dashboardFile: "[ADD]",
       },
-      questions: ["[ADD]"],
+      questions: [
+        "Who are our clients (age, nationality, occupation, loyalty tier)?",
+        "How do income and wealth differ across segments?",
+        "Which clients carry higher risk or debt?",
+        "Where are the cross-sell opportunities?",
+        "How are tenure and loyalty related to value?",
+        "How do loans, deposits and fees look by advisor and banking relationship?",
+      ],
       data: {
-        source: "[ADD]",
-        size: "[ADD]",
-        type: "[ADD]",
+        source: "[ADD: real, public or sample data]",
+        type: "[ADD: specify real, public or sample]",
+        rawRows: "3,030",
+        rawColumns: "25",
+        cleanedRows: "2,940",
+        cleanedColumns: "43",
       },
-      process: [
-        "Cleaned banking client records with Python and Pandas.",
-        "Analyzed multiple business domains using SQL.",
-        "Modeled relationships across 40+ engineered features.",
-        "Built a star-schema Power BI dashboard with advisor-level drill-through.",
+      process: [],
+      processSteps: [
+        {
+          title: "Cleaning",
+          tools: "Python, Pandas",
+          description:
+            "Standardized column names, dates, numbers and categories; removed duplicate client IDs; handled missing values and added missing-value flags; checked outliers.",
+        },
+        {
+          title: "Feature engineering",
+          tools: "Python, Pandas, scikit-learn",
+          description:
+            "Built a scikit-learn preprocessing pipeline and engineered tenure, total deposits, total liabilities, debt-to-income, credit balance per card, log values, and tenure, age and income groups.",
+        },
+        {
+          title: "SQL analysis",
+          tools: "SQL",
+          description:
+            "Wrote 65 queries across 8 modules using CTEs, window functions and subqueries.",
+          details: [
+            "Customer Overview",
+            "Income",
+            "Risk",
+            "Debt & Credit",
+            "Product Holdings & Cross-Sell",
+            "Tenure & Loyalty",
+            "Wealth & Assets",
+            "Advanced Insights",
+          ],
+        },
+        {
+          title: "Exploratory analysis",
+          tools: "Jupyter Notebook",
+          description:
+            "Performed single-variable, category, segment, correlation and outlier analysis.",
+        },
+        {
+          title: "Power BI",
+          tools: "Power BI, DAX",
+          description:
+            "Created a data model with a client table and lookup tables, DAX measures, slicers and page navigation.",
+        },
       ],
-      findings: ["[ADD]"],
-      recommendations: ["[ADD]"],
+      pipeline: ["Raw CSV", "Python", "SQL", "EDA", "Power BI"],
+      dashboardPages: [
+        {
+          title: "Home",
+          caption: "Headline totals and navigation.",
+          image: "[ADD]",
+          alt: "Home page dashboard screenshot",
+        },
+        {
+          title: "Loan Analysis",
+          caption: "Bank loans, business lending and credit cards by segment.",
+          image: "[ADD]",
+          alt: "Loan Analysis dashboard screenshot",
+        },
+        {
+          title: "Deposit Analysis",
+          caption: "Deposits and account types by segment.",
+          image: "[ADD]",
+          alt: "Deposit Analysis dashboard screenshot",
+        },
+        {
+          title: "Summary",
+          caption: "All key measures in one view.",
+          image: "[ADD]",
+          alt: "Summary dashboard screenshot",
+        },
+        {
+          title: "Drill Through",
+          caption: "Client and advisor detail, including fees and engagement length.",
+          image: "[ADD]",
+          alt: "Drill Through dashboard screenshot",
+        },
+      ],
+      atGlance: [
+        { label: "Clients", value: "2,940" },
+        { label: "Raw columns", value: "25" },
+        { label: "SQL queries", value: "65" },
+        { label: "Dashboard pages", value: "5" },
+      ],
+      findings: [],
+      recommendations: [],
       shortDescription:
-        "End-to-end banking client data pipeline, multi-domain SQL analysis, correlation modeling across 40+ engineered features, and a star-schema Power BI dashboard with advisor-level drill-through.",
-      problemObjective:
-        "Clean multi-domain customer banking records, investigate relationships between client risk ratings and income across business segments, and deliver an interactive BI model for advisor-level decision-making.",
-      contributionSummary:
-        "Built the Python data-cleaning pipeline, authored SQL queries across 8 business domains, conducted correlation analysis in a 17-section Jupyter notebook, and designed the star-schema Power BI dashboard with 13 DAX measures.",
-      approachDetails: [
-        "Engineered an end-to-end data pipeline cleaning customer records in Python (pandas), resolving missing values via a flag-and-impute strategy, removing duplicate records, and handling outliers with IQR-based clipping to improve data integrity.",
-        "Wrote SQL queries across 8 business domains using window functions, CTEs, and subqueries to analyze risk and income.",
-        "Conducted exploratory data analysis and correlation analysis across 40+ engineered features in a 17-section Jupyter notebook.",
-        "Built a Power BI dashboard with 13 DAX measures on a star-schema model, including drill-through views for advisor-level detail.",
-      ],
-      evaluationAndOutcome: [
-        "Uncovered a 0.63 correlation between customer risk rating and income that reframed how risk exposure was interpreted.",
-        "Delivered actionable recommendations on cross-sell targeting and loyalty tier realignment based on segmented client insights.",
-      ],
-      stack: ["Python", "Pandas", "SQL", "Power BI", "DAX", "Jupyter Notebook"],
-      // Add repositoryUrl and demoUrl once confirmed
-      repositoryUrl: undefined,
-      demoUrl: undefined,
+        "An end-to-end analysis of banking client data, from raw CSV to an interactive Power BI dashboard.",
+      thumbnail: "[ADD]",
+      thumbnailAlt: "Banking client segmentation dashboard screenshot",
     },
     {
       slug: "aps-sensors-predictive-diagnostics",
