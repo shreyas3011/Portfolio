@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 
 function hasValue(value?: string): value is string {
@@ -17,11 +17,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const tools = (project.tools ?? project.stack ?? []).filter(hasValue).slice(0, 5);
   const cardSummary =
     project.cardDescription ?? project.problem ?? project.shortDescription;
-  const dashboardUrl = hasValue(project.links?.dashboard)
-    ? project.links.dashboard
-    : undefined;
-  const demoUrl = hasValue(project.links?.demo) ? project.links.demo : undefined;
-  const liveUrl = dashboardUrl ?? demoUrl;
 
   return (
     <article className="flex h-full min-w-0 flex-col justify-between rounded-lg border border-rule bg-surface p-5">
@@ -42,9 +37,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <p className="text-sm font-medium text-accent">{project.category}</p>
 
         <h2 className="mt-2 text-lg font-semibold tracking-tight text-ink">
-          <Link href={caseStudyHref} prefetch className="transition-colors hover:text-accent">
-            {project.title}
-          </Link>
+          {project.title}
         </h2>
 
         {hasValue(cardSummary) && (
@@ -67,52 +60,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4 text-sm">
-        {project.links?.caseStudy && (
-          <Link
-            href={caseStudyHref}
-            prefetch
-            className="inline-flex items-center gap-1 font-medium text-accent transition-colors hover:text-accent-hover"
-          >
-            <span>Case Study</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        )}
-        {project.findings?.some(hasValue) && (
-          <Link
-            href={`${caseStudyHref}#results`}
-            className="inline-flex items-center gap-1 font-medium text-ink-secondary transition-colors hover:text-accent"
-          >
-            <span>View Results</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        )}
-
-        <div className="flex flex-wrap items-center gap-4 text-xs text-ink-secondary">
-          {hasValue(project.links?.github) ? (
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
-            >
-              <Github className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>GitHub</span>
-            </a>
-          ) : null}
-
-          {liveUrl ? (
-            <a
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
-            >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{dashboardUrl ? "Live Dashboard" : "Demo"}</span>
-            </a>
-          ) : null}
-        </div>
+      <div className="mt-5 border-t border-rule pt-4">
+        <Link
+          href={caseStudyHref}
+          prefetch
+          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+        >
+          <span>View Project</span>
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );

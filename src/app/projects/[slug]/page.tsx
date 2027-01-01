@@ -65,6 +65,11 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
   const dashboardDemoUrl = hasValue(project.links?.demo ?? project.links?.dashboard)
     ? project.links?.demo ?? project.links?.dashboard
     : undefined;
+  const viewResultHref = hasItems(project.findings)
+    ? "#results"
+    : project.dashboardPages?.length
+      ? "#dashboard"
+      : undefined;
   const hasData =
     hasValue(project.data?.source) ||
     hasValue(project.data?.type) ||
@@ -146,12 +151,12 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
               Dashboard Demo
             </a>
           )}
-          {hasItems(project.findings) && (
+          {viewResultHref && (
             <Link
-              href="#results"
+              href={viewResultHref}
               className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
             >
-              View Results
+              View Result
             </Link>
           )}
         </div>

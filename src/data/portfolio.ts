@@ -100,6 +100,13 @@ export interface ExperienceItem {
   endDate: string;
   responsibilities: string[];
   technologies: string[];
+  duration?: string;
+  workMode?: string;
+  companyUrl?: string;
+  logoUrl?: string;
+  positionUrl?: string;
+  skillsUrl?: string;
+  skillsSummary?: string;
 }
 
 export interface CertificationItem {
@@ -124,6 +131,7 @@ export interface PortfolioConfig {
     mobileDisplay: string;
     githubUrl: string;
     linkedinUrl: string;
+    naukriUrl: string;
     resumeFile: string;
     resumeDownloadName: string;
     profilePhoto?: string;
@@ -157,6 +165,7 @@ export const portfolioData: PortfolioConfig = {
     mobileDisplay: "+91-9322651611",
     githubUrl: "https://github.com/shreyas3011",
     linkedinUrl: "https://www.linkedin.com/in/shreyas3011/",
+    naukriUrl: "https://www.naukri.com/mnjuser/profile",
     resumeFile: "/resume/shreyas_resume.pdf",
     resumeDownloadName: "shreyas_resume.pdf",
     // Optional: add a path like "/images/profile.jpg" inside public/ when ready
@@ -722,61 +731,83 @@ export const portfolioData: PortfolioConfig = {
 
   experience: [
     {
-      company: "CodeCompete.ai",
+      company: "CodeCompete",
       role: "Data Analyst Intern",
       employmentType: "Internship",
-      location: "Remote",
-      startDate: "Sep 2026",
+      location: "Pune City, Maharashtra, India",
+      workMode: "Remote",
+      startDate: "September 2026",
       endDate: "Present",
-      responsibilities: [],
-      technologies: [],
+      duration: "5 months",
+      companyUrl: "https://www.linkedin.com/company/104973622/",
+      logoUrl:
+        "https://media.licdn.com/dms/image/v2/D4D0BAQEHOef1NLFThA/company-logo_100_100/B4DaB5mHsBJYAQ-/0/1788746431694/codecompete_pvt_ltd_logo?e=1800489600&v=beta&t=9cs_qaKyD_0QsWEihHD9IuCnwjBi1TNh9xF_d1RGNAQ",
+      positionUrl:
+        "https://www.linkedin.com/in/shreyas3011/edit/forms/position/3045130774/",
+      skillsUrl:
+        "https://www.linkedin.com/in/shreyas3011/overlay/3045130774/skill-associations-details/?associationType=position",
+      skillsSummary: "SQL, Amazon Web Services (AWS), and 6 additional skills",
+      responsibilities: [
+        "Developed a data pipeline to extract data from PostgreSQL and store it in Amazon S3.",
+        "Created and executed Apache Airflow DAGs to automate and orchestrate data pipeline tasks.",
+        "Used Python and SQL to extract data from PostgreSQL tables.",
+        "Converted extracted data into Parquet format for efficient storage and downstream analytics.",
+        "Configured Airflow connections to securely connect PostgreSQL and AWS services.",
+        "Organized data in the Amazon S3 Bronze layer using a structured folder hierarchy.",
+        "Exploring Google BigQuery as a cloud data warehouse for downstream data analysis and reporting.",
+      ],
+      technologies: ["SQL", "Amazon Web Services (AWS)"],
     },
     {
-      company: "eCommunity Chennai",
-      role: "Machine Learning Intern",
+      company: "Ecocomitychain AI",
+      role: "AI/ML Intern",
       employmentType: "Internship",
-      location: "Chennai, Tamil Nadu",
-      startDate: "Jan 2026",
-      endDate: "Mar 2026",
+      location: "",
+      workMode: "Hybrid",
+      startDate: "January 2026",
+      endDate: "March 2026",
+      duration: "3 months",
+      companyUrl: "https://www.linkedin.com/company/108582951/",
+      logoUrl:
+        "https://media.licdn.com/dms/image/v2/D4D0BAQFdtUZjEoGWJQ/company-logo_100_100/B4DZhfiZvZH4AQ-/0/1753949511184?e=1800489600&v=beta&t=1uYr0pmlAGxFrzZEjScC1kenFvpwNpH89BSBzaXtdL0",
+      positionUrl:
+        "https://www.linkedin.com/in/shreyas3011/edit/forms/position/2825103953/",
+      skillsUrl:
+        "https://www.linkedin.com/in/shreyas3011/overlay/2825103953/skill-associations-details/?associationType=position",
+      skillsSummary: "Knowledge Graphs, ETL Tools, and 1 additional skill",
       responsibilities: [
-        "Built Neo4j knowledge graph pipelines for supply chain disruption analysis, including schema design, data transformation, and graph querying.",
-        "Supported AI/ML workflows through data preprocessing and graph-based insights for intelligent decision-making.",
+        "Collaborated with a cross-functional AI/ML team to design and build knowledge graph-based systems for analyzing supply chain disruptions.",
+        "Contributed to team-led development of supply chain knowledge graphs, modeling entities, relationships, and disruption events to support intelligent decision-making.",
+        "Worked closely with team members to design graph schemas and relationship structures and implement them in Neo4j.",
+        "Participated in collaborative development of AI-driven applications/systems built on top of the knowledge graph to improve supply chain visibility and risk analysis.",
+        "Assisted the team in data preprocessing, transformation, and integration from multiple sources into graph-ready formats.",
+        "Supported training, testing, and optimization of ML models as part of the team's broader AI pipeline.",
+        "Engaged in technical discussions, code reviews, and design iterations, learning best practices and improving system quality through team feedback.",
+        "Co-authored technical documentation and contributed to presentations explaining system architecture and analytical outcomes to stakeholders.",
       ],
-      technologies: ["Neo4j", "Knowledge Graphs", "Python", "Graph Querying", "Data Preprocessing"],
+      technologies: ["Knowledge Graphs", "ETL Tools", "Neo4j"],
     },
     {
       company: "Design Techno SERVICES PVT LTD",
-      role: "Machine Learning Engineer Intern",
+      role: "Machine Learning Engineer",
       employmentType: "Internship",
-      location: "Pune, Maharashtra",
-      startDate: "Feb 2025",
-      endDate: "Jul 2025",
+      location: "Pune District, Maharashtra, India",
+      workMode: "On-site",
+      startDate: "July 2025",
+      endDate: "December 2025",
+      duration: "6 months",
+      positionUrl:
+        "https://www.linkedin.com/in/shreyas3011/edit/forms/position/2825111444/",
       responsibilities: [
-        "Collaborated with cross-functional team members to build and tune classification models, improving accuracy by 18% through effective feature engineering and hyperparameter tuning with GridSearchCV.",
-        "Automated preprocessing workflows using Pandas and NumPy, reducing data preparation time by 25% and streamlining model evaluation through cross-validation.",
+        "Developed and optimized machine learning classification models using Scikit-Learn, improving accuracy by 18% through feature engineering and hyperparameter tuning.",
+        "Built automated data preprocessing pipelines using Pandas and NumPy, reducing manual effort and improving workflow efficiency.",
+        "Implemented model evaluation using cross-validation to ensure robustness and reliability.",
+        "Designed an end-to-end ML pipeline from data preprocessing to model training and inference.",
+        "Deployed a Streamlit web application for real-time predictions and demonstration of the ML solution.",
+        "Collaborated with team members to translate business problems into scalable machine learning solutions.",
+        "Worked with Python, Scikit-Learn, Pandas, NumPy, and Streamlit for model development and deployment.",
       ],
-      technologies: [
-        "Python",
-        "Scikit-Learn",
-        "Pandas",
-        "NumPy",
-        "GridSearchCV",
-        "Cross-Validation",
-      ],
-    },
-    {
-      company: "Newerlabs",
-      role: "Data Science Intern",
-      employmentType: "Internship",
-      location: "Pune, Maharashtra",
-      startDate: "Dec 2024",
-      endDate: "Feb 2025",
-      responsibilities: [
-        "Extracted and analyzed business data using complex SQL queries to identify trends and KPI performance.",
-        "Cleaned, validated, and transformed large datasets with Pandas, handling missing values and duplicates while performing EDA and resolving data quality issues for reporting.",
-        "Built interactive Power BI dashboards with data modeling, DAX measures, and drill-through visuals to support business decisions.",
-      ],
-      technologies: ["SQL", "Python", "Pandas", "Power BI", "DAX", "EDA"],
+      technologies: ["Python", "Scikit-Learn", "Pandas", "NumPy", "Streamlit"],
     },
   ],
 

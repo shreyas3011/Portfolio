@@ -1,8 +1,18 @@
 import { portfolioData } from "@/data/portfolio";
-import { BarChart3, BrainCircuit, Database, LineChart } from "lucide-react";
+import {
+  BarChart3,
+  BrainCircuit,
+  Database,
+  ExternalLink,
+  Github,
+  LineChart,
+  Linkedin,
+  Mail,
+  Phone,
+} from "lucide-react";
 
 export function About() {
-  const { about } = portfolioData;
+  const { about, personal } = portfolioData;
 
   return (
     <section
@@ -55,6 +65,63 @@ export function About() {
           </article>
         ))}
       </div>
+
+      <address className="mt-8 rounded-xl border border-rule bg-surface p-5 not-italic">
+        <h2 className="font-semibold text-ink">Connect</h2>
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
+          <li>
+            <a
+              href={`mailto:${personal.email}`}
+              className="inline-flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-accent"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              {personal.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`tel:${personal.mobileNumber}`}
+              className="inline-flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-accent"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {personal.mobileDisplay}
+            </a>
+          </li>
+          <li>
+            <a
+              href={personal.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-accent"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href={personal.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-accent"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a
+              href={personal.naukriUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-accent"
+            >
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              Naukri
+            </a>
+          </li>
+        </ul>
+      </address>
     </section>
   );
 }

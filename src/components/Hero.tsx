@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Download, X } from "lucide-react";
+import { Download, Mail, Phone, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export function Hero() {
@@ -59,6 +59,22 @@ export function Hero() {
                   Explore work
                 </Link>
               </div>
+              <address className="mt-6 flex flex-wrap gap-x-5 gap-y-3 not-italic">
+                <a
+                  href={`mailto:${personal.email}`}
+                  className="inline-flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-accent"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  {personal.email}
+                </a>
+                <a
+                  href={`tel:${personal.mobileNumber}`}
+                  className="inline-flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-accent"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  {personal.mobileDisplay}
+                </a>
+              </address>
             </div>
 
             <div className="hero-visual relative mx-auto w-full max-w-md lg:max-w-none" aria-label="Data analyst working with analytics dashboards">
