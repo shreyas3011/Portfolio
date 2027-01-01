@@ -39,6 +39,7 @@ export interface ProjectItem {
     preprocessingNotebook?: string;
     edaNotebook?: string;
     sqlFolder?: string;
+    daxMeasures?: string;
   };
   questions?: string[];
   data?: {
@@ -49,6 +50,9 @@ export interface ProjectItem {
     rawColumns?: string;
     cleanedRows?: string;
     cleanedColumns?: string;
+    rawDescription?: string;
+    cleanedDescription?: string;
+    tables?: string[];
   };
   process?: string[];
   processSteps?: {
@@ -325,6 +329,8 @@ export const portfolioData: PortfolioConfig = {
         rawColumns: "25",
         cleanedRows: "2,940",
         cleanedColumns: "43",
+        rawDescription: "Contains missing values and duplicate client IDs.",
+        cleanedDescription: "One row per client.",
       },
       process: [],
       processSteps: [
@@ -414,6 +420,163 @@ export const portfolioData: PortfolioConfig = {
         "An end-to-end analysis of banking client data, from raw CSV to an interactive Power BI dashboard.",
       thumbnail: "[ADD]",
       thumbnailAlt: "Banking client segmentation dashboard screenshot",
+    },
+    {
+      slug: "olist-ecommerce-analysis",
+      title: "Olist E-Commerce Sales & Operations Analysis",
+      track: "Data Analytics",
+      category: "Data Analytics & BI",
+      featured: true,
+      order: 2,
+      shortDescription:
+        "An end-to-end analysis of the public Olist e-commerce dataset (Brazil), from CSV files to an interactive Power BI report.",
+      problem:
+        "A marketplace needs one view of sales, products, customers, delivery, reviews, payments and sellers.",
+      cardDescription:
+        "Sales, delivery, review, payment and seller analysis using PostgreSQL and Power BI.",
+      tools: ["PostgreSQL", "SQL", "Power BI", "DAX", "Data Modeling"],
+      links: {
+        caseStudy: true,
+        github: "[ADD]",
+        demo: "[ADD]",
+        sqlFolder: "[ADD]",
+        daxMeasures: "[ADD]",
+        dashboardFile: "[ADD]",
+      },
+      questions: [
+        "How do revenue and orders change over time?",
+        "Which product categories and locations bring the most revenue?",
+        "How often are deliveries late, and where?",
+        "How do ratings differ between late and on-time orders?",
+        "How do customers pay?",
+        "How do sellers perform?",
+      ],
+      data: {
+        source: "Olist public dataset from Kaggle.",
+        type: "9 source tables",
+        tables: [
+          "Customers",
+          "Geolocation",
+          "Products",
+          "Sellers",
+          "Orders",
+          "Order items",
+          "Payments",
+          "Reviews",
+          "Category translation",
+        ],
+      },
+      processSteps: [
+        {
+          title: "Load source files",
+          tools: "CSV, PostgreSQL",
+          description: "Created the database tables and loaded the CSV files.",
+        },
+        {
+          title: "Define relational structure",
+          tools: "PostgreSQL",
+          description: "Added primary keys, foreign keys and indexes.",
+        },
+        {
+          title: "Build SQL views",
+          tools: "SQL",
+          description:
+            "Built 5 views: product details, latest review per order, order and delivery details, sales, and payments per order.",
+        },
+        {
+          title: "Prepare analysis fields",
+          tools: "SQL",
+          description:
+            "Prepared English category name, delivery days and a late-delivery flag.",
+        },
+        {
+          title: "Model and report",
+          tools: "Power BI, DAX",
+          description: "Created a date table and DAX measures in Power BI.",
+        },
+      ],
+      pipeline: ["CSV", "PostgreSQL", "SQL views", "Power BI", "DAX"],
+      metrics: [
+        "Revenue",
+        "GMV",
+        "Orders",
+        "Customers",
+        "AOV",
+        "YoY %",
+        "Rolling 30-day revenue",
+        "On-time %",
+        "Late %",
+        "Average delivery days",
+        "Average rating",
+        "Payment value",
+        "Sellers",
+        "Revenue per seller",
+      ],
+      dashboardPages: [
+        {
+          title: "Executive Overview",
+          caption: "Headline KPIs, trends, categories, map and order status.",
+          image: "[ADD]",
+          alt: "Executive Overview dashboard screenshot",
+        },
+        {
+          title: "Sales Trends",
+          caption: "Revenue against last year and year-to-date.",
+          image: "[ADD]",
+          alt: "Sales Trends dashboard screenshot",
+        },
+        {
+          title: "Category & Product",
+          caption: "Category revenue, orders, value and ratings.",
+          image: "[ADD]",
+          alt: "Category & Product dashboard screenshot",
+        },
+        {
+          title: "Customer Geography",
+          caption: "Performance by state and city.",
+          image: "[ADD]",
+          alt: "Customer Geography dashboard screenshot",
+        },
+        {
+          title: "Delivery & Logistics",
+          caption: "Late orders and delivery time.",
+          image: "[ADD]",
+          alt: "Delivery & Logistics dashboard screenshot",
+        },
+        {
+          title: "Reviews",
+          caption: "Ratings and review groups.",
+          image: "[ADD]",
+          alt: "Reviews dashboard screenshot",
+        },
+        {
+          title: "Payments",
+          caption: "Payment types and installments.",
+          image: "[ADD]",
+          alt: "Payments dashboard screenshot",
+        },
+        {
+          title: "Sellers",
+          caption: "Seller revenue and location.",
+          image: "[ADD]",
+          alt: "Sellers dashboard screenshot",
+        },
+        {
+          title: "Drill-through",
+          caption: "Detail for a selected category.",
+          image: "[ADD]",
+          alt: "Drill-through dashboard screenshot",
+        },
+      ],
+      atGlance: [
+        { label: "Source tables", value: "9" },
+        { label: "SQL views", value: "5" },
+        { label: "Dashboard pages", value: "9" },
+      ],
+      findings: [],
+      recommendations: [],
+      thumbnail: "[ADD]",
+      thumbnailAlt: "Olist e-commerce dashboard screenshot",
     },
     {
       slug: "sales-superstore-performance-dashboard",

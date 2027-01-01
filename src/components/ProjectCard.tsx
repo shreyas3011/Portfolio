@@ -78,7 +78,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         )}
-        {project.findings !== undefined && (
+        {project.findings?.some(hasValue) && (
           <Link
             href={`${caseStudyHref}#results`}
             className="inline-flex items-center gap-1 font-medium text-ink-secondary transition-colors hover:text-accent"

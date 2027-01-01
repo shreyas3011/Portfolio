@@ -31,6 +31,7 @@ function projectLinks(project: ProjectItem) {
     { label: "Preprocessing notebook", href: links?.preprocessingNotebook, kind: "external" },
     { label: "EDA notebook", href: links?.edaNotebook, kind: "external" },
     { label: "SQL folder", href: links?.sqlFolder ?? links?.sql, kind: "external" },
+    { label: "DAX measures", href: links?.daxMeasures, kind: "external" },
     { label: "Power BI file", href: links?.dashboardFile, kind: "external" },
   ].filter((link) => hasValue(link.href));
 }
@@ -68,12 +69,14 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
     hasValue(project.data?.source) ||
     hasValue(project.data?.type) ||
     hasValue(project.data?.rawRows) ||
-    hasValue(project.data?.cleanedRows);
+    hasValue(project.data?.cleanedRows) ||
+    Boolean(project.data?.tables?.length);
   const sections = [
     { id: "overview", label: "Overview", visible: true },
     { id: "business-questions", label: "Business Questions", visible: hasItems(project.questions) },
     { id: "data", label: "Data", visible: hasData },
     { id: "process", label: "Process", visible: Boolean(project.processSteps?.length) },
+    { id: "metrics", label: "Key Metrics", visible: Boolean(project.metrics?.length) },
     { id: "dashboard", label: "Dashboard", visible: Boolean(project.dashboardPages?.length) },
     { id: "results", label: "Results", visible: hasItems(project.findings) },
     {
@@ -143,7 +146,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
               Dashboard Demo
             </a>
           )}
-          {project.findings !== undefined && (
+          {hasItems(project.findings) && (
             <Link
               href="#results"
               className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
@@ -166,7 +169,11 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
       {project.atGlance && project.atGlance.length > 0 && (
         <section className="mt-7" aria-label="At a glance">
           <h2 className="sr-only">At a glance</h2>
-          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <dl
+            className={`grid grid-cols-2 gap-3 ${
+              project.atGlance.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+            }`}
+          >
             {project.atGlance.map((item) => (
               <div
                 key={item.label}
@@ -266,29 +273,56 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
                   <span className="font-semibold text-ink">Dataset:</span> {project.data.type}
                 </p>
               )}
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-rule bg-surface p-5">
-                  <h3 className="text-sm font-semibold text-ink">Raw file</h3>
-                  <p className="mt-3 text-sm text-ink-secondary">
-                    {project.data?.rawRows} rows
-                    {hasValue(project.data?.rawColumns) && ` · ${project.data.rawColumns} columns`}
-                  </p>
-                  <p className="mt-2 text-xs text-ink-muted">
-                    Contains missing values and duplicate client IDs.
-                  </p>
+              {(project.data?.rawRows ||
+                project.data?.rawColumns ||
+                project.data?.cleanedRows ||
+                project.data?.cleanedColumns) && (
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {(project.data.rawRows || project.data.rawColumns) && (
+                    <div className="rounded-xl border border-rule bg-surface p-5">
+                      <h3 className="text-sm font-semibold text-ink">Raw file</h3>
+                      <p className="mt-3 text-sm text-ink-secondary">
+                        {project.data.rawRows && `${project.data.rawRows} rows`}
+                        {project.data.rawColumns &&
+                          `${project.data.rawRows ? " · " : ""}${project.data.rawColumns} columns`}
+                      </p>
+                      {hasValue(project.data.rawDescription) && (
+                        <p className="mt-2 text-xs text-ink-muted">
+                          {project.data.rawDescription}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                  {(project.data.cleanedRows || project.data.cleanedColumns) && (
+                    <div className="rounded-xl border border-rule bg-surface p-5">
+                      <h3 className="text-sm font-semibold text-ink">Cleaned file</h3>
+                      <p className="mt-3 text-sm text-ink-secondary">
+                        {project.data.cleanedRows &&
+                          `${project.data.cleanedRows} rows`}
+                        {project.data.cleanedColumns &&
+                          `${project.data.cleanedRows ? " · " : ""}${project.data.cleanedColumns} columns`}
+                      </p>
+                      {hasValue(project.data.cleanedDescription) && (
+                        <p className="mt-2 text-xs text-ink-muted">
+                          {project.data.cleanedDescription}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
-                <div className="rounded-xl border border-rule bg-surface p-5">
-                  <h3 className="text-sm font-semibold text-ink">Cleaned file</h3>
-                  <p className="mt-3 text-sm text-ink-secondary">
-                    {project.data?.cleanedRows} rows
-                    {hasValue(project.data?.cleanedColumns) &&
-                      ` · ${project.data.cleanedColumns} columns`}
-                  </p>
-                  <p className="mt-2 text-xs text-ink-muted">
-                    One row per client.
-                  </p>
-                </div>
-              </div>
+              )}
+              {project.data?.tables && project.data.tables.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Source tables">
+                  {project.data.tables.map((table) => (
+                    <li
+                      key={table}
+                      className="rounded-md border border-rule bg-surface px-2.5 py-1 text-xs text-ink-secondary"
+                    >
+                      {table}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           )}
 
@@ -357,6 +391,24 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
             </section>
           )}
 
+          {project.metrics && project.metrics.length > 0 && (
+            <section id="metrics" aria-labelledby="metrics-heading" className="scroll-mt-24">
+              <h2 id="metrics-heading" className="text-xl font-semibold text-ink">
+                Key Metrics
+              </h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {project.metrics.map((metric) => (
+                  <li
+                    key={metric}
+                    className="rounded-md border border-rule bg-surface px-3 py-2 text-sm text-ink-secondary"
+                  >
+                    {metric}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {project.dashboardPages && project.dashboardPages.length > 0 && (
             <section
               id="dashboard"
@@ -391,24 +443,18 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
             </section>
           )}
 
-          {project.findings !== undefined && (
+          {hasItems(project.findings) && (
             <section id="results" aria-labelledby="results-heading" className="scroll-mt-24">
               <h2 id="results-heading" className="text-xl font-semibold text-ink">
                 Results
               </h2>
-              {hasItems(project.findings) ? (
-                <ul className="mt-4 space-y-3">
-                  {project.findings.filter(hasValue).map((finding) => (
-                    <li key={finding} className="rounded-lg border border-rule bg-surface p-4 text-sm leading-relaxed text-ink-secondary">
-                      {finding}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-3 text-sm text-ink-secondary">
-                  Results will be added soon.
-                </p>
-              )}
+              <ul className="mt-4 space-y-3">
+                {project.findings.filter(hasValue).map((finding) => (
+                  <li key={finding} className="rounded-lg border border-rule bg-surface p-4 text-sm leading-relaxed text-ink-secondary">
+                    {finding}
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
